@@ -2913,7 +2913,6 @@ public class AssetsPage extends BasePage {
         explicitWait(5);
         selectLocationType(location);
         selectDropDown(apartmentTypeDropDown, apartmentTypeDropDownOptions, building);
-
         explicitWait(2);
         selectAsset(asset);
         selectAssetCategory(assetCatg);
