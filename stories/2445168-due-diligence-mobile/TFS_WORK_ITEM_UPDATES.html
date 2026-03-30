@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TFS Work Item Updates - Due Diligence Mobile Stories</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .work-item { margin-bottom: 50px; border: 2px solid #333; padding: 20px; }
+        .work-item h1 { color: #0078d4; font-size: 18px; margin-top: 0; }
+        .separator { border-top: 3px solid #ccc; margin: 40px 0; }
+        pre { background-color: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<h1>TFS Work Item Updates - Due Diligence Mobile</h1>
+<p><strong>Total Work Items:</strong> 17</p>
+<p><strong>Instructions:</strong> Copy the HTML content for each work item's Description section below.</p>
+<hr class="separator">
+
+<!-- ============================================ -->
+<!-- CRITICAL PRIORITY STORIES (2 items) -->
+<!-- ============================================ -->
+
+<!-- Work Item 2764342: Story 01 - DD Navigation -->
+<div class="work-item">
+<h1>Work Item 2764342: [Mobile DD] Navigation and Module Access</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>access the Due Diligence module from the Facilities mobile app</strong> so that <strong>I can navigate to properties and inspections</strong>.</p>
+
+<h2>Description</h2>
+<p>Establish the foundational navigation architecture for the Due Diligence module in the Facilities mobile app. This story implements access control (via permissions), adds the DD tab to the main navigation, and creates the property list screen as the landing page.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Permission Check</strong>: User must have "DueDiligence.View" permission to see DD tab (verified via Unified Login token claim).</li>
+<li><strong>Tab Navigation</strong>: DD tab appears in bottom navigation (iOS) or drawer menu (Android) with icon and label "Due Diligence".</li>
+<li><strong>Landing Screen</strong>: Tapping DD tab navigates to Property List screen (default view).</li>
+<li><strong>Tab Count Badge</strong>: Active Tab shows count of properties in "New" or "In Progress" status.</li>
+<li><strong>Navigation Stack</strong>: Property List → Site Detail → Inspection Detail → Perform Inspection (4 levels).</li>
+<li><strong>No Access State</strong>: Users without permission see disabled/hidden DD tab (no error message shown).</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>Navigation Architecture</strong>: React Navigation Stack Navigator with tab navigation wrapper.</li>
+<li><strong>Permission Source</strong>: Unified Login JWT token contains <code>permissions</code> claim array.</li>
+<li><strong>Permission Key</strong>: <code>DueDiligence.View</code> (matches existing Facilities web permissions).</li>
+<li><strong>Tab Badge API</strong>: <code>GET /DueDiligence/Properties/Count?status=New,InProgress</code> returns <code>{ count: number }</code>.</li>
+<li><strong>Badge Refresh</strong>: Updates on app foreground, pull-to-refresh, and after property status changes.</li>
+<li><strong>Icon Asset</strong>: Use existing clipboard icon from Facilities mobile icon set (or create new DD-specific icon).</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Tab visible to all authorized users (PMC staff with DD permissions).</li>
+<li><strong>Performance</strong>: Badge count API call should return within 500ms (cached on backend for 5 minutes).</li>
+<li><strong>Accessibility</strong>: Tab navigation must support VoiceOver (iOS) and TalkBack (Android) with label "Due Diligence, X active properties".</li>
+<li><strong>Error Handling</strong>: If badge count API fails, hide badge (don't show error).</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+due_diligence: "Due Diligence"
+active_properties: "Active Properties"
+no_access_message: "You do not have access to Due Diligence"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Unified Login integration (existing)</li>
+<li><strong>Blocks</strong>: All other DD stories (foundation)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code></li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API endpoints)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Bottom Navigation (iOS):
+┌────────────────────────────────────┐
+│  [Dashboard] [WO] [DD] [Profile]   │
+│                    ⬆               │
+│               DD Tab (new)         │
+└────────────────────────────────────┘
+
+Drawer Menu (Android):
+┌────────────────┐
+│ ☰ Menu         │
+├────────────────┤
+│ Dashboard      │
+│ Work Orders    │
+│ Due Diligence ⬅ (new)
+│ Profile        │
+└────────────────┘
+
+DD Landing (Property List):
+┌────────────────────────────────────┐
+│ Due Diligence             [Filter] │
+├────────────────────────────────────┤
+│ Active (12) | Completed            │
+├────────────────────────────────────┤
+│ [Property Card 1]                  │
+│ [Property Card 2]                  │
+│ ...                                │
+└────────────────────────────────────┘
+</pre>
+
+<h2>Test Cases</h2>
+<ul>
+<li><strong>User with DD permission</strong>: Sees DD tab in navigation, badge shows correct count.</li>
+<li><strong>User without DD permission</strong>: DD tab hidden/disabled (no error message).</li>
+<li><strong>Tap DD tab</strong>: Navigates to Property List screen (Active tab selected by default).</li>
+<li><strong>Badge count updates</strong>: Pull-to-refresh updates count, status change updates count.</li>
+<li><strong>Badge count API failure</strong>: Badge hidden, no error shown, app remains functional.</li>
+<li><strong>VoiceOver navigation</strong>: Tab reads "Due Diligence, 12 active properties".</li>
+<li><strong>Navigation stack</strong>: Property List → Site Detail → Inspection Detail → back button works correctly.</li>
+</ul>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764332: Story 02 - Access DD Module -->
+<div class="work-item">
+<h1>Work Item 2764332: [Mobile DD] Access Due Diligence Module</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Property Management Company (PMC) staff member</strong>, I want to <strong>access the Due Diligence module on mobile</strong> so that <strong>I can view and manage properties requiring due diligence inspections</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable PMC users to access the Due Diligence module via the Facilities mobile app. This story ensures proper permission checks, adds the DD tab to navigation, and provides clear error handling for unauthorized access.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Permission Required</strong>: User must have <code>DueDiligence.View</code> permission.</li>
+<li><strong>Tab Visibility</strong>: DD tab visible in main navigation for authorized users.</li>
+<li><strong>Landing Screen</strong>: Tapping DD tab navigates to Property List (Active tab).</li>
+<li><strong>No Access State</strong>: Users without permission see disabled or hidden DD tab (no error dialog).</li>
+<li><strong>Permission Persistence</strong>: Permission check cached for session (re-checked on app launch).</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>Permission Check</strong>: Unified Login JWT token contains <code>permissions</code> array claim with <code>DueDiligence.View</code>.</li>
+<li><strong>Tab Conditional Rendering</strong>: Use permission selector from Redux state to show/hide DD tab.</li>
+<li><strong>Navigation Integration</strong>: React Navigation tab navigator with conditional tab registration.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Seamless transition from other Facilities modules to DD module (consistent navigation patterns).</li>
+<li><strong>Performance</strong>: Permission check should not block app initialization (use async check).</li>
+<li><strong>Error Handling</strong>: If permission check fails (API timeout), assume no access (fail closed).</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+due_diligence: "Due Diligence"
+active: "Active"
+completed: "Completed"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Unified Login integration (existing), Story 01 (Navigation structure)</li>
+<li><strong>Related</strong>: Story 03 (Active Tab), Story 05 (Completed Tab)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code></li>
+<li><strong>Unified Login Docs</strong>: (Existing Facilities mobile auth documentation)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Bottom Navigation (Authorized User):
+┌────────────────────────────────────┐
+│ Dashboard | Work Orders | DD ✓     │
+│                          ⬆         │
+│                    DD Tab visible  │
+└────────────────────────────────────┘
+
+Bottom Navigation (Unauthorized User):
+┌────────────────────────────────────┐
+│ Dashboard | Work Orders | Profile  │
+│                                    │
+│               DD Tab hidden        │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- ============================================ -->
+<!-- HIGH PRIORITY STORIES (6 items) -->
+<!-- ============================================ -->
+
+<!-- Work Item 2764331: Story 04 - Inspection List -->
+<div class="work-item">
+<h1>Work Item 2764331: [Mobile DD] Site Inspection List</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>view all inspections for a property</strong> so that <strong>I can select an inspection to perform or review</strong>.</p>
+
+<h2>Description</h2>
+<p>Display a list of all inspections (units and common areas) for a selected property. This screen is accessed from Site Detail by tapping "View Inspections" button. Inspections are grouped by unit number (ascending) and common areas.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Site Detail, tap "View Inspections" button → Navigates to Inspection List screen.</li>
+<li><strong>Data Source</strong>: API <code>GET /DueDiligence/Property/{id}/Inspections</code> returns array of inspections.</li>
+<li><strong>Grouping</strong>: Inspections grouped into two sections:
+  <ul>
+    <li><strong>Units</strong>: Sorted by unit number (ascending, e.g., "101", "102", "201A")</li>
+    <li><strong>Common Areas</strong>: Sorted alphabetically (e.g., "Clubhouse", "Pool Area")</li>
+  </ul>
+</li>
+<li><strong>Card Display</strong>: Each inspection shows:
+  <ul>
+    <li>Location Name (e.g., "Unit 101", "Clubhouse")</li>
+    <li>Inspection Type (e.g., "Unit Inspection", "Common Area Inspection")</li>
+    <li>Status badge (In Progress: yellow, Completed: green, Incomplete: gray, Canceled: red)</li>
+    <li>Progress indicator: "X of Y items" (e.g., "5 of 12 items")</li>
+    <li>Last updated timestamp (relative, e.g., "Updated 2 hours ago")</li>
+  </ul>
+</li>
+<li><strong>Tap Behavior</strong>: Tap inspection card → Navigates to Inspection Detail (Story 07).</li>
+<li><strong>Empty State</strong>: If no inspections exist, show message "No inspections found for this property".</li>
+<li><strong>Pull-to-Refresh</strong>: Swipe down to refresh inspection list.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>GET /DueDiligence/Property/{propertyId}/Inspections</code></li>
+<li><strong>Response Schema</strong>: <code>Array&lt;{ inspectionId, locationName, inspectionType, status, itemsCompleted, totalItems, lastUpdated }&gt;</code></li>
+<li><strong>Grouping Logic</strong>: Group by <code>inspectionType</code> ("Unit" vs. "Common Area"), then sort units by numeric unit number.</li>
+<li><strong>Status Badge Colors</strong>: In Progress: yellow, Completed: green, Incomplete: gray, Canceled: red (consistent with web app).</li>
+<li><strong>Progress Calculation</strong>: <code>itemsCompleted / totalItems</code> (e.g., "5 of 12 items").</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('inspections', propertyId)</code> for data fetching and caching.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Inspection list loads within 2 seconds, pull-to-refresh provides visual feedback (spinner).</li>
+<li><strong>Performance</strong>: Cache inspection list for 5 minutes (TanStack Query stale time).</li>
+<li><strong>Accessibility</strong>: Each card reads "Unit 101, Unit Inspection, In Progress, 5 of 12 items, Updated 2 hours ago".</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner "Unable to load inspections. Tap to retry".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+inspections: "Inspections"
+units: "Units"
+common_areas: "Common Areas"
+no_inspections_found: "No inspections found for this property"
+items_of: "{completed} of {total} items"
+updated_ago: "Updated {time} ago"
+in_progress: "In Progress"
+completed: "Completed"
+incomplete: "Incomplete"
+canceled: "Canceled"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 06 (Site Detail screen provides navigation to Inspection List)</li>
+<li><strong>Blocks</strong>: Story 07 (Inspection Detail)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Inspection List")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Inspection List Screen:
+┌────────────────────────────────────┐
+│ ← Inspections                      │
+├────────────────────────────────────┤
+│ Units                              │
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Unit 101                       │ │
+│ │ Unit Inspection [In Progress]  │ │
+│ │ 5 of 12 items                  │ │
+│ │ Updated 2 hours ago            │ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│ Common Areas                       │
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Clubhouse                      │ │
+│ │ Common Area Inspection [Done]  │ │
+│ │ 18 of 18 items                 │ │
+│ │ Updated yesterday              │ │
+│ └────────────────────────────────┘ │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764333: Story 08 - Perform Unit Inspection -->
+<div class="work-item">
+<h1>Work Item 2764333: [Mobile DD] Perform Unit Inspection</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>perform a unit inspection using a checklist</strong> so that <strong>I can record issues, quantities, notes, and photos for each item</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable technicians to complete unit inspections by working through a checklist of items (e.g., "Appliances", "Flooring", "Plumbing"). Each item displays in an accordion, and technicians can mark issues, enter quantities, add notes, and capture photos. This is the largest and most complex story (40 story points).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Inspection Detail, tap "Start Inspection" button (for New/In Progress inspections only) → Navigates to Perform Inspection screen.</li>
+<li><strong>Checklist Layout</strong>: Accordion-style list with expandable/collapsible sections per item.</li>
+<li><strong>Item Display</strong>: Each accordion shows:
+  <ul>
+    <li>Item Name (e.g., "Appliances - Refrigerator")</li>
+    <li>Completion status icon: ✓ (green checkmark) if issue selected OR quantity entered OR notes/photos added</li>
+    <li>Collapsed state: Item name + status icon</li>
+    <li>Expanded state: Issue dropdown, quantity field, notes field, photo thumbnails</li>
+  </ul>
+</li>
+<li><strong>Issue Dropdown</strong>: Select issue type (e.g., "Good", "Fair", "Poor", "Missing", "Damaged"). API provides issue options via <code>GET /DueDiligence/ServiceIssues</code>.</li>
+<li><strong>Quantity Field</strong>: Optional numeric input (e.g., "3" for 3 damaged tiles).</li>
+<li><strong>Notes Field</strong>: Multi-line text input (max 500 characters).</li>
+<li><strong>Photos</strong>: Tap "Add Photo" button → Opens camera or photo library → Thumbnail displays inline → Tap thumbnail to view full screen → Swipe to delete.</li>
+<li><strong>Auto-Save</strong>: All changes saved to local SQLite database immediately (offline support).</li>
+<li><strong>Progress Indicator</strong>: Header shows "X of Y items" (e.g., "5 of 12 items completed").</li>
+<li><strong>Validation</strong>: No validation required (technician can leave items blank).</li>
+<li><strong>Complete Inspection</strong>: Tap "Complete" button → Confirmation dialog → API call → Status "Completed" → Navigate back to Inspection Detail.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoints</strong>:
+  <ul>
+    <li><code>GET /DueDiligence/Inspection/{id}/Items</code> - Returns checklist items</li>
+    <li><code>GET /DueDiligence/ServiceIssues</code> - Returns dropdown options</li>
+    <li><code>POST /DueDiligence/Inspection/{id}/Location/{locId}/Item</code> - Updates item</li>
+    <li><code>POST /DueDiligence/Inspection/ChecklistImage/{pmeId}/{itemId}</code> - Uploads photo</li>
+    <li><code>POST /DueDiligence/Inspection/{id}/Complete</code> - Marks inspection complete</li>
+  </ul>
+</li>
+<li><strong>Accordion Component</strong>: Use <code>react-native-collapsible</code> or native <code>Animated</code> API for expand/collapse animation.</li>
+<li><strong>Photo Management</strong>: Use <code>react-native-image-picker</code> for camera/gallery access, <code>react-native-fast-image</code> for thumbnail display.</li>
+<li><strong>Offline Support</strong>: All item updates, notes, and photos saved to SQLite, synced when online (Story offline-01).</li>
+<li><strong>Progress Calculation</strong>: Item "completed" if issue selected OR quantity entered OR notes/photos added.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Smooth accordion animations (&lt;300ms), instant auto-save feedback (no spinner).</li>
+<li><strong>Performance</strong>: Checklist with 50+ items loads within 2 seconds, photo thumbnails lazy-load.</li>
+<li><strong>Accessibility</strong>: Each accordion header reads "Appliances - Refrigerator, completed" with VoiceOver/TalkBack.</li>
+<li><strong>Error Handling</strong>: If auto-save fails (offline), show yellow "Pending sync" badge on item.</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+perform_inspection: "Perform Inspection"
+item_issue: "Issue"
+item_quantity: "Quantity"
+item_notes: "Notes"
+add_photo: "Add Photo"
+complete_inspection: "Complete Inspection"
+confirm_complete_title: "Complete Inspection?"
+confirm_complete_message: "Are you sure you want to mark this inspection as complete?"
+items_completed: "{completed} of {total} items"
+pending_sync: "Pending sync"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 07 (Inspection Detail provides navigation), Story offline-01 (offline sync)</li>
+<li><strong>Related</strong>: Story 09 (Common Area Inspection uses same component)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Perform Inspection")</li>
+<li><strong>iOS Reference</strong>: <code>repos/Facilities-ios/Inspections/</code> (existing iOS accordion pattern)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Perform Inspection Screen:
+┌────────────────────────────────────┐
+│ ← Unit 101          5 of 12 items  │
+├────────────────────────────────────┤
+│ ▼ Appliances - Refrigerator    ✓  │  ← Expanded
+│   Issue: [Good ▼]                  │
+│   Quantity: [1]                    │
+│   Notes: [Handles loose]           │
+│   Photos: [📷 Add Photo]           │
+│   [Thumbnail 1] [Thumbnail 2]      │
+├────────────────────────────────────┤
+│ ▶ Flooring - Carpet                │  ← Collapsed
+├────────────────────────────────────┤
+│ ▶ Plumbing - Sink                  │
+├────────────────────────────────────┤
+│          [Complete Inspection]     │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764343: Story 09 - Perform Common Area Inspection -->
+<div class="work-item">
+<h1>Work Item 2764343: [Mobile DD] Perform Common Area Inspection</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>perform a common area inspection</strong> so that <strong>I can record issues for shared spaces like clubhouses and pools</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable technicians to complete common area inspections using the same accordion checklist pattern as unit inspections (Story 08). Common area inspections have different checklist items (e.g., "Pool Equipment", "Clubhouse Furniture") but share the same UI and workflow.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Inspection Detail (for common area inspection), tap "Start Inspection" → Perform Inspection screen.</li>
+<li><strong>Reuses Story 08 Component</strong>: Same accordion layout, issue dropdown, quantity, notes, photos, auto-save, progress indicator.</li>
+<li><strong>Different Checklist Items</strong>: API returns common area-specific items (e.g., "Pool Equipment", "Clubhouse Furniture", "Parking Lot").</li>
+<li><strong>All Story 08 Features Apply</strong>: Offline support, photo upload, auto-save, complete inspection confirmation.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>Component Reuse</strong>: Use same <code>PerformInspectionScreen.tsx</code> component from Story 08.</li>
+<li><strong>API Differentiation</strong>: <code>GET /DueDiligence/Inspection/{id}/Items</code> returns different items based on inspection type (Unit vs. Common Area).</li>
+<li><strong>Checklist Schema</strong>: Same schema as Story 08, only item names differ.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Identical UX to Story 08 (consistent across inspection types).</li>
+<li><strong>Performance</strong>: Same performance targets as Story 08 (2-second load, instant auto-save).</li>
+<li><strong>Accessibility</strong>: Same accessibility patterns as Story 08.</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+common_area_inspection: "Common Area Inspection"
+pool_equipment: "Pool Equipment"
+clubhouse_furniture: "Clubhouse Furniture"
+parking_lot: "Parking Lot"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 08 (reuses same component and workflow)</li>
+<li><strong>Related</strong>: Story 07 (Inspection Detail provides navigation)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Common Area Inspections")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (Same endpoints as Story 08)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Perform Inspection Screen (Common Area):
+┌────────────────────────────────────┐
+│ ← Clubhouse         8 of 18 items  │
+├────────────────────────────────────┤
+│ ▼ Pool Equipment - Filter Pump  ✓ │  ← Expanded
+│   Issue: [Good ▼]                  │
+│   Quantity: [1]                    │
+│   Notes: [Minor rust on housing]   │
+│   Photos: [📷 Add Photo]           │
+│   [Thumbnail 1]                    │
+├────────────────────────────────────┤
+│ ▶ Clubhouse Furniture - Chairs     │  ← Collapsed
+├────────────────────────────────────┤
+│          [Complete Inspection]     │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764349: Story 11 - New Prospective Site -->
+<div class="work-item">
+<h1>Work Item 2764349: [Mobile DD] Create New Prospective Site</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>create a new prospective property site on mobile</strong> so that <strong>I can initiate inspections for properties not yet in the system</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable technicians to create new prospective properties via a modal form on mobile. Form includes property name, address (with multi-country support), and optional notes. This is a mobile-only feature (desktop users cannot create sites).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Property List (Active Tab), tap "+" FAB button (bottom right) → Opens "New Prospective Site" modal.</li>
+<li><strong>Form Fields</strong>:
+  <ul>
+    <li><strong>Property Name</strong> (required): Text input, max 100 characters</li>
+    <li><strong>Address Line 1</strong> (required): Text input, max 100 characters</li>
+    <li><strong>Address Line 2</strong> (optional): Text input, max 100 characters</li>
+    <li><strong>City</strong> (required): Text input, max 50 characters</li>
+    <li><strong>State/Province</strong> (required): Dropdown populated from API <code>GET /Common/States?countryCode={code}</code></li>
+    <li><strong>Postal Code</strong> (required): Text input, format validation (US: 12345 or 12345-6789, Canada: A1A 1A1)</li>
+    <li><strong>Country</strong> (required): Dropdown with options "United States", "Canada" (default: United States)</li>
+    <li><strong>Notes</strong> (optional): Multi-line text input, max 500 characters</li>
+  </ul>
+</li>
+<li><strong>Dependent Dropdowns</strong>: When Country changes, State/Province dropdown reloads via API (e.g., US states vs. Canadian provinces).</li>
+<li><strong>Validation</strong>:
+  <ul>
+    <li>All required fields must be filled</li>
+    <li>Postal code format validated based on country selection</li>
+    <li>"Create" button disabled until all validation passes</li>
+  </ul>
+</li>
+<li><strong>API Call</strong>: <code>POST /DueDiligence/Property</code> with form data → Returns <code>{ propertyId, inspectionIds }</code></li>
+<li><strong>Success Flow</strong>: Toast "Prospective site created", modal closes, Property List refreshes, new site appears at top of Active Tab.</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner in modal "Unable to create site. Please try again".</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoints</strong>:
+  <ul>
+    <li><code>POST /DueDiligence/Property</code> - Creates site and generates inspections</li>
+    <li><code>GET /Common/States?countryCode={US|CA}</code> - Returns states/provinces</li>
+  </ul>
+</li>
+<li><strong>Modal Type</strong>: Bottom sheet (iOS) or full-screen modal (Android)</li>
+<li><strong>Postal Code Validation</strong>: US regex: <code>^\d{5}(-\d{4})?$</code>, Canada regex: <code>^[A-Za-z]\d[A-Za-z] \d[A-Za-z]\d$</code></li>
+<li><strong>Dependent Dropdown</strong>: State/Province dropdown disabled until Country selected, reloads when Country changes.</li>
+<li><strong>TanStack Query</strong>: Use <code>useMutation('createProspectiveSite')</code> for API call, invalidate Property List query on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Form auto-scrolls to first validation error, "Create" button shows loading spinner during API call.</li>
+<li><strong>Performance</strong>: State/Province dropdown loads within 1 second, site creation completes within 3 seconds.</li>
+<li><strong>Accessibility</strong>: All form fields have labels read by VoiceOver/TalkBack, validation errors announced immediately.</li>
+<li><strong>Error Handling</strong>: Network timeout shows "Request timed out. Check your connection and try again".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+new_prospective_site: "New Prospective Site"
+property_name: "Property Name"
+address_line_1: "Address Line 1"
+address_line_2: "Address Line 2"
+city: "City"
+state_province: "State/Province"
+postal_code: "Postal Code"
+country: "Country"
+notes: "Notes"
+united_states: "United States"
+canada: "Canada"
+create: "Create"
+creating: "Creating..."
+site_created_success: "Prospective site created successfully"
+validation_required: "This field is required"
+validation_postal_code: "Invalid postal code format"
+error_create_site: "Unable to create site. Please try again."
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 03 (Property List Active Tab provides FAB button)</li>
+<li><strong>Blocks</strong>: Story 10 (New Inspection Event uses similar form pattern)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Creating Prospective Sites")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API + Common API for states)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+New Prospective Site Modal:
+┌────────────────────────────────────┐
+│ New Prospective Site          [X]  │
+├────────────────────────────────────┤
+│ Property Name *                    │
+│ [                              ]   │
+│                                    │
+│ Address Line 1 *                   │
+│ [                              ]   │
+│                                    │
+│ City *              State/Prov *   │
+│ [              ]    [Select ▼  ]   │
+│                                    │
+│ Postal Code *       Country *      │
+│ [          ]        [US ▼      ]   │
+│                                    │
+│ Notes                              │
+│ [                              ]   │
+│ [                              ]   │
+│                                    │
+│           [Create Site]            │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764357: Story offline-01 - Data Sync -->
+<div class="work-item">
+<h1>Work Item 2764357: [Mobile DD] Offline Support - Inspection Data Sync</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>perform inspections offline and sync data when I regain connectivity</strong> so that <strong>I can work in areas with poor or no internet access without losing data</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable offline inspection workflows by caching data locally (SQLite) and syncing changes when connectivity is restored. Technicians can update items, add notes, and capture photos offline. A sync queue processes pending operations with retry logic and conflict resolution.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Offline Detection</strong>: Visual indicator in header (red dot + "Offline" badge) when no connectivity.</li>
+<li><strong>Cached Data Access</strong>: View property list, inspections, checklists, photos offline (with "Last updated" timestamp).</li>
+<li><strong>Offline Write Operations</strong>: Update item issue/quantity, add notes, capture photos, delete photos (all saved locally).</li>
+<li><strong>NOT Allowed Offline</strong>: Create inspections, mark complete, reopen inspection, create sites (requires API).</li>
+<li><strong>Offline Storage</strong>: SQLite tables: <code>offline_inspection_updates</code>, <code>offline_photo_queue</code>, <code>offline_photo_deletes</code>.</li>
+<li><strong>Pending Sync Banner</strong>: Yellow banner "You have X pending changes. They will sync when you're back online".</li>
+<li><strong>Sync Triggers</strong>: Auto-sync on connectivity restored, manual "Sync Now" button, pull-to-refresh.</li>
+<li><strong>Sync Process</strong>: Sequential sync (item updates → photo uploads → photo deletes), retry 3 times with backoff (5s, 15s, 45s).</li>
+<li><strong>Sync Success</strong>: Banner disappears, toast "All changes synced successfully", cache refreshed.</li>
+<li><strong>Sync Conflict</strong>: Server Wins strategy, alert "Item updated by another user. Your changes will be overwritten. Continue?"</li>
+<li><strong>Cache Expiration</strong>: Data expires after 24 hours offline, shows warning "Data may be outdated".</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>Network Detection</strong>: <code>@react-native-community/netinfo</code> for connectivity listener.</li>
+<li><strong>SQLite Schema</strong>:
+<pre>
+CREATE TABLE offline_inspection_updates (
+  uuid TEXT PRIMARY KEY,
+  inspectionId INTEGER NOT NULL,
+  locationId INTEGER NOT NULL,
+  inspectionItemID INTEGER NOT NULL,
+  serviceIssueID INTEGER,
+  itemQuantity INTEGER,
+  notes TEXT,
+  timestamp TEXT NOT NULL,
+  synced INTEGER DEFAULT 0,
+  retryCount INTEGER DEFAULT 0
+);
+
+CREATE TABLE offline_photo_queue (
+  uuid TEXT PRIMARY KEY,
+  inspectionItemID INTEGER NOT NULL,
+  localUri TEXT NOT NULL,
+  uploadStatus TEXT DEFAULT 'pending',
+  timestamp TEXT NOT NULL,
+  synced INTEGER DEFAULT 0,
+  retryCount INTEGER DEFAULT 0
+);
+
+CREATE TABLE offline_photo_deletes (
+  uuid TEXT PRIMARY KEY,
+  inspectionImageID INTEGER NOT NULL,
+  inspectionItemID INTEGER NOT NULL,
+  timestamp TEXT NOT NULL,
+  synced INTEGER DEFAULT 0,
+  retryCount INTEGER DEFAULT 0
+);
+</pre>
+</li>
+<li><strong>Redux State</strong>: <code>dueDiligence.offline: { isOnline, pendingSyncCount, syncInProgress, lastSyncAttempt, syncErrors, cacheTimestamps }</code></li>
+<li><strong>Sync Queue Processor</strong>: Processes unsynced operations sequentially, marks synced in local DB, increments retryCount on failure (max 3).</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Offline indicator always visible when offline, pending sync banner non-intrusive.</li>
+<li><strong>Performance</strong>: Auto-sync triggers within 5 seconds of connectivity restored, sync processes max 50 operations per cycle.</li>
+<li><strong>Data Integrity</strong>: All local writes atomic (SQLite transactions), no data loss on app crash.</li>
+<li><strong>Storage Limits</strong>: Photo storage limited to 100 photos, sync queue limited to 500 operations.</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+online: "Online"
+offline: "Offline"
+pending_sync: "You have {count} pending changes"
+sync_now: "Sync Now"
+syncing: "Syncing..."
+sync_success: "All changes synced successfully"
+sync_partial_failure: "{success} synced, {failed} failed. Tap to retry."
+conflict_alert_title: "Sync Conflict"
+conflict_alert_message: "This item was updated by another user. Your changes will be overwritten. Continue?"
+data_outdated: "Data may be outdated. Connect to internet to refresh."
+last_updated: "Last updated: {timestamp}"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Stories 01-07 (all inspection workflows must support offline mode)</li>
+<li><strong>Related</strong>: Story offline-02 (Photo Queue) coordinates photo-specific sync</li>
+<li><strong>Library</strong>: <code>@react-native-community/netinfo</code>, <code>react-native-sqlite-storage</code> or <code>realm</code></li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Offline Support")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (All DD endpoints must handle idempotent updates)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Offline Indicator (Header):
+┌────────────────────────────────────┐
+│ 🔴 Offline    Due Diligence        │
+│                                    │
+└────────────────────────────────────┘
+
+Pending Sync Banner:
+┌────────────────────────────────────┐
+│ ⚠ You have 5 pending changes.      │
+│   They will sync when you're back  │
+│   online.              [Sync Now]  │
+└────────────────────────────────────┘
+
+Sync Queue Modal:
+┌────────────────────────────────────┐
+│ Sync Queue                    [X]  │
+├────────────────────────────────────┤
+│ Pending Changes (5)                │
+├────────────────────────────────────┤
+│ • Unit 101 - Issue & Qty updated   │
+│ • Clubhouse - 2 photos pending     │
+│ • Unit 202 - Notes updated         │
+│ • Pool Area - 1 photo pending del  │
+├────────────────────────────────────┤
+│           [Sync Now]               │
+└────────────────────────────────────┘
+</pre>
+
+<h2>Test Cases</h2>
+<ul>
+<li><strong>Go Offline</strong>: Turn off WiFi/cellular → "Offline" badge appears in header.</li>
+<li><strong>Cached Data</strong>: Offline, view property list → Shows cached data with "Last updated" timestamp.</li>
+<li><strong>Offline Update</strong>: Offline, update item issue → Saved locally, "Pending sync" badge on item.</li>
+<li><strong>Offline Photo</strong>: Offline, capture photo → Saved locally, "Pending upload" badge on photo.</li>
+<li><strong>Sync Trigger Auto</strong>: Update offline, turn WiFi on → Auto-syncs within 5 seconds.</li>
+<li><strong>Sync Success</strong>: All pending changes sync → Banner disappears, success toast.</li>
+<li><strong>Sync Partial Failure</strong>: 3 updates, 2 succeed, 1 fails → Banner shows "1 pending change".</li>
+<li><strong>Sync Conflict</strong>: Item updated on server, pending local change → Conflict alert, server wins.</li>
+<li><strong>Cache Expiration</strong>: Cache data 25 hours → Shows "Data may be outdated" warning.</li>
+<li><strong>Retry Limit</strong>: Operation fails 3 times → Removed from auto-sync, shown in "Failed" section.</li>
+</ul>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764355: Story offline-02 - Photo Queue -->
+<div class="work-item">
+<h1>Work Item 2764355: [Mobile DD] Offline Support - Photo Upload Queue</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>capture photos offline and have them automatically upload when I regain connectivity</strong> so that <strong>I don't lose inspection photos due to poor network conditions</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable offline photo capture and background upload queue processing. Photos saved locally are compressed and uploaded sequentially when connectivity is restored. Background upload continues even when app is backgrounded (iOS/Android).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Photo Capture Offline</strong>: Capture photos offline via camera or library, saved locally with "Pending upload" badge (cloud icon with up arrow).</li>
+<li><strong>Upload Queue</strong>: Each photo tracked with <code>uuid</code>, <code>inspectionItemID</code>, <code>localUri</code>, <code>uploadStatus</code> (pending/uploading/uploaded/failed), <code>uploadProgress</code> (0-100%), <code>retryCount</code> (max 3).</li>
+<li><strong>Auto-Upload Triggers</strong>: Connectivity restored, app foregrounded while online, manual "Sync Now", background fetch (every 15 minutes).</li>
+<li><strong>Upload Process</strong>: Sequential upload (not parallel), compress photo (max 1920x1080, 85% JPEG), upload via API, update progress, mark synced on success, retry with backoff on failure.</li>
+<li><strong>Upload Progress</strong>: Thumbnail shows circular progress (0-100%), "Uploading..." overlay, cancel button.</li>
+<li><strong>Upload Success</strong>: "Pending upload" badge removed, <code>inspectionImageID</code> stored, photo removed from queue.</li>
+<li><strong>Upload Failure</strong>: Retry 3 times with backoff (5s, 15s, 45s), permanently failed after 3rd attempt, "Failed" badge with manual retry button.</li>
+<li><strong>Background Upload</strong>: iOS uses background fetch/URL session, Android uses foreground service with notification "Uploading DD photos: 3 of 10 complete".</li>
+<li><strong>Bandwidth Optimization</strong>: Compress photos before upload (300-800 KB vs. 3-5 MB), rate limit to 5 photos per sync cycle, WiFi vs. cellular detection (alert for cellular uploads).</li>
+<li><strong>Storage Cleanup</strong>: Delete local photo after successful upload (configurable), keep uploaded photos cached for 7 days for offline viewing.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>SQLite Schema</strong>:
+<pre>
+CREATE TABLE offline_photo_queue (
+  uuid TEXT PRIMARY KEY,
+  inspectionItemID INTEGER NOT NULL,
+  localUri TEXT NOT NULL,
+  fileName TEXT NOT NULL,
+  fileSize INTEGER NOT NULL,
+  uploadStatus TEXT DEFAULT 'pending',
+  uploadProgress INTEGER DEFAULT 0,
+  inspectionImageID INTEGER,
+  retryCount INTEGER DEFAULT 0,
+  timestamp TEXT NOT NULL,
+  synced INTEGER DEFAULT 0
+);
+
+CREATE INDEX idx_upload_status ON offline_photo_queue(uploadStatus);
+CREATE INDEX idx_timestamp ON offline_photo_queue(timestamp);
+</pre>
+</li>
+<li><strong>Redux State</strong>: <code>dueDiligence.photoQueue: { items, currentlyUploading, totalPending, totalFailed }</code></li>
+<li><strong>Photo Compression</strong>: Use <code>react-native-image-resizer</code> to resize to 1920x1080, 85% JPEG quality.</li>
+<li><strong>Upload Worker</strong>: Process pending photos in batches of 5, compress, upload with progress callback, mark synced, increment retryCount on failure.</li>
+<li><strong>Background Upload (iOS)</strong>: Use <code>react-native-background-upload</code> with notification.</li>
+<li><strong>Background Upload (Android)</strong>: Use foreground service with progress notification.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Upload progress smooth (updates every 5%), background upload notification dismissible.</li>
+<li><strong>Performance</strong>: Photo compression completes within 2 seconds per photo, upload rate limited to avoid server overload.</li>
+<li><strong>Storage Management</strong>: Local photo storage limited to 100 photos, cleanup job runs on app launch (remove photos &gt; 7 days).</li>
+<li><strong>Battery Impact</strong>: Background upload pauses if battery &lt; 20% (configurable).</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+pending_upload: "Pending upload"
+uploading: "Uploading..."
+upload_complete: "Upload complete"
+upload_failed: "Upload failed"
+retry_upload: "Retry"
+delete_photo: "Delete"
+upload_over_cellular: "Upload {count} photos over cellular data?"
+background_upload_notification: "Uploading DD photos: {completed} of {total}"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 07 (Photo Management), Story offline-01 (Offline Data Sync coordinates with photo sync)</li>
+<li><strong>Library</strong>: <code>react-native-image-resizer</code>, <code>react-native-background-upload</code>, React Native foreground service library (Android)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Photo Management - Offline Support")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (Photo upload endpoint)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Photo with Pending Upload Badge:
+┌────────────────────────────────────┐
+│ Photos                             │
+├────────────────────────────────────┤
+│ ┌──────┐ ┌──────┐ ┌──────┐        │
+│ │ 📷   │ │ 📷☁↑│ │ 📷   │        │ ← Cloud up arrow badge
+│ │      │ │      │ │      │        │
+│ └──────┘ └──────┘ └──────┘        │
+│          Pending                   │
+└────────────────────────────────────┘
+
+Photo Uploading Progress:
+┌────────────────────────────────────┐
+│ ┌──────┐                           │
+│ │ 📷   │  Uploading... 47%         │
+│ │  ⊙   │  [====     ]  [X Cancel]  │ ← Progress circle
+│ └──────┘                           │
+└────────────────────────────────────┘
+
+Background Notification (Android):
+┌────────────────────────────────────┐
+│ 📷 Uploading DD photos             │
+│ 3 of 10 complete                   │
+│ [=======           ]               │
+└────────────────────────────────────┘
+</pre>
+
+<h2>Test Cases</h2>
+<ul>
+<li><strong>Capture Photo Offline</strong>: Offline, capture photo → Saved locally, "Pending upload" badge.</li>
+<li><strong>Auto Upload</strong>: Capture offline, go online → Auto-uploads within 10 seconds.</li>
+<li><strong>Upload Progress</strong>: Watch upload → Progress updates 0% to 100%.</li>
+<li><strong>Upload Success</strong>: Photo uploads → Badge removed, thumbnail normal.</li>
+<li><strong>Upload Failure</strong>: Simulate network error → Retries after 5 seconds (1st retry).</li>
+<li><strong>3rd Retry Failure</strong>: Photo fails 3 times → "Failed" badge, manual retry button.</li>
+<li><strong>Manual Retry</strong>: Failed photo, tap "Retry" → Resets retryCount, uploads again.</li>
+<li><strong>Background Upload</strong>: Start upload, background app → Upload continues, notification shows progress.</li>
+<li><strong>Cellular Data Alert</strong>: Queue 10 photos, cellular → Alert "Upload 10 photos over cellular?"</li>
+<li><strong>Batch Limit</strong>: Queue 20 photos → Processes 5 at a time (sequential).</li>
+<li><strong>Delete Offline</strong>: Delete photo offline → "Pending delete" overlay, queued for API call.</li>
+<li><strong>Storage Cleanup</strong>: Upload photo, wait 8 days → Removed from local storage.</li>
+<li><strong>Compression</strong>: Upload 12 MP photo → Compressed to ~500 KB before upload (verify).</li>
+</ul>
+
+</div>
+
+<hr class="separator">
+
+<!-- ============================================ -->
+<!-- MEDIUM PRIORITY STORIES (9 items) -->
+<!-- ============================================ -->
+
+<!-- Work Item 2764341: Story 03 - Active Tab -->
+<div class="work-item">
+<h1>Work Item 2764341: [Mobile DD] Property List - Active Tab</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>view all active properties in a list</strong> so that <strong>I can select a property to perform inspections</strong>.</p>
+
+<h2>Description</h2>
+<p>Display a list of active properties (status "New" or "In Progress") in the Active Tab. Properties are displayed as cards with key details: property name, address, status badge, inspection progress, created/updated dates, and assigned work group. This is the default landing screen when accessing the DD module.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Tab Navigation</strong>: Two tabs at top: "Active" (default selected) and "Completed".</li>
+<li><strong>Data Source</strong>: API <code>GET /DueDiligence/Properties?status=New,InProgress</code> returns array of properties.</li>
+<li><strong>Card Display</strong>: Each property card shows:
+  <ul>
+    <li>Property Name (e.g., "Sunset Apartments")</li>
+    <li>Address (e.g., "123 Main St, Dallas, TX 75001")</li>
+    <li>Status badge (New: blue, In Progress: yellow)</li>
+    <li>Inspection Progress: "X of Y inspections" (e.g., "5 of 12 completed")</li>
+    <li>Created Date: "Created 3 days ago" (relative timestamp)</li>
+    <li>Assigned To: "Work Group Name" or "Unassigned" (gray italic)</li>
+  </ul>
+</li>
+<li><strong>Sorting</strong>: Properties sorted by Created Date (newest first).</li>
+<li><strong>Tap Behavior</strong>: Tap property card → Navigates to Site Detail (Story 06).</li>
+<li><strong>Empty State</strong>: If no active properties, show message "No active properties found".</li>
+<li><strong>Pull-to-Refresh</strong>: Swipe down to refresh property list.</li>
+<li><strong>Loading State</strong>: Show skeleton cards while loading data (3 placeholder cards).</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>GET /DueDiligence/Properties?status=New,InProgress</code></li>
+<li><strong>Response Schema</strong>: <code>Array&lt;{ propertyId, propertyName, address, status, inspectionsCompleted, totalInspections, createdDate, workGroupName }&gt;</code></li>
+<li><strong>Status Badge Colors</strong>: New: blue, In Progress: yellow (consistent with web app).</li>
+<li><strong>Progress Calculation</strong>: <code>inspectionsCompleted / totalInspections</code> (e.g., "5 of 12 completed").</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('activeProperties')</code> for data fetching, 5-minute stale time, automatic refetch on window focus.</li>
+<li><strong>Card Component</strong>: Reusable <code>PropertyLocationCard</code> component (shared with Completed Tab, Story 05).</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Property list loads within 2 seconds, pull-to-refresh provides visual feedback (spinner).</li>
+<li><strong>Performance</strong>: Cache property list for 5 minutes (TanStack Query stale time), lazy-load images if property photos added later.</li>
+<li><strong>Accessibility</strong>: Each card reads "Sunset Apartments, 123 Main St, In Progress, 5 of 12 inspections completed, Created 3 days ago, Assigned to Work Group A".</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner "Unable to load properties. Tap to retry".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+active: "Active"
+completed: "Completed"
+no_active_properties: "No active properties found"
+inspections_of: "{completed} of {total} inspections"
+created_ago: "Created {time} ago"
+assigned_to: "Assigned to: {workGroup}"
+unassigned: "Unassigned"
+new_status: "New"
+in_progress_status: "In Progress"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 01 (Navigation to DD module)</li>
+<li><strong>Blocks</strong>: Story 06 (Site Detail), Story 11 (New Prospective Site)</li>
+<li><strong>Related</strong>: Story 05 (Completed Tab uses same component)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Property List")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Property List (Active Tab):
+┌────────────────────────────────────┐
+│ Due Diligence             [Filter] │
+├────────────────────────────────────┤
+│ Active | Completed                 │  ← Tab Navigation
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Sunset Apartments        [New] │ │  ← Property Card
+│ │ 123 Main St, Dallas, TX 75001  │ │
+│ │ 5 of 12 inspections            │ │
+│ │ Created 3 days ago             │ │
+│ │ Assigned to: Work Group A      │ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Oak Ridge Condos  [In Progress]│ │
+│ │ 456 Oak Ave, Austin, TX 78701  │ │
+│ │ 8 of 18 inspections            │ │
+│ │ Created 1 week ago             │ │
+│ │ Unassigned                     │ │
+│ └────────────────────────────────┘ │
+└────────────────────────────────────┘
+                [+] ← FAB button (Story 11)
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764345: Story 05 - Completed Tab -->
+<div class="work-item">
+<h1>Work Item 2764345: [Mobile DD] Property List - Completed Tab</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>view completed properties in a separate tab</strong> so that <strong>I can review past inspections and see final statuses</strong>.</p>
+
+<h2>Description</h2>
+<p>Display a list of completed properties (status "Completed" or "Canceled") in the Completed Tab. Properties are displayed using the same card component as Active Tab (Story 03) but with different status badges and dates (Completed Date or Canceled Date instead of Created Date).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Tab Navigation</strong>: Two tabs at top: "Active" and "Completed" (tap "Completed" to switch).</li>
+<li><strong>Data Source</strong>: API <code>GET /DueDiligence/Properties?status=Completed,Canceled</code> returns array of properties.</li>
+<li><strong>Card Display</strong>: Each property card shows:
+  <ul>
+    <li>Property Name</li>
+    <li>Address</li>
+    <li>Status badge (Completed: green, Canceled: red/gray)</li>
+    <li>Inspection Progress: "X of Y inspections" (all completed/canceled)</li>
+    <li>Completed/Canceled Date: "Completed 2 weeks ago" or "Canceled yesterday" (relative timestamp)</li>
+    <li>Assigned To: Work Group Name (if assigned before completion)</li>
+  </ul>
+</li>
+<li><strong>Sorting</strong>: Properties sorted by Completed/Canceled Date (newest first).</li>
+<li><strong>Tap Behavior</strong>: Tap property card → Navigates to Site Detail (read-only for canceled sites).</li>
+<li><strong>Empty State</strong>: If no completed properties, show message "No completed properties found".</li>
+<li><strong>Pull-to-Refresh</strong>: Swipe down to refresh property list.</li>
+<li><strong>Loading State</strong>: Show skeleton cards while loading data.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>GET /DueDiligence/Properties?status=Completed,Canceled</code></li>
+<li><strong>Response Schema</strong>: <code>Array&lt;{ propertyId, propertyName, address, status, inspectionsCompleted, totalInspections, completedDate, canceledDate, workGroupName }&gt;</code></li>
+<li><strong>Status Badge Colors</strong>: Completed: green, Canceled: red or gray (consistent with web app).</li>
+<li><strong>Date Field</strong>: Display <code>completedDate</code> if status "Completed", <code>canceledDate</code> if status "Canceled".</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('completedProperties')</code> for data fetching, same caching as Active Tab.</li>
+<li><strong>Card Component</strong>: Reuses <code>PropertyLocationCard</code> component from Story 03 (conditional rendering based on status).</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Tab switching instant (cached data), completed list loads within 2 seconds.</li>
+<li><strong>Performance</strong>: Cache completed property list for 10 minutes (longer stale time than Active Tab since less frequently updated).</li>
+<li><strong>Accessibility</strong>: Each card reads "Sunset Apartments, 123 Main St, Completed, 12 of 12 inspections completed, Completed 2 weeks ago, Assigned to Work Group A".</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner "Unable to load completed properties. Tap to retry".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+completed: "Completed"
+canceled: "Canceled"
+no_completed_properties: "No completed properties found"
+completed_ago: "Completed {time} ago"
+canceled_ago: "Canceled {time} ago"
+completed_status: "Completed"
+canceled_status: "Canceled"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 03 (Active Tab provides card component)</li>
+<li><strong>Related</strong>: Story 13 (Complete DD), Story 14 (Cancel DD), Story 15 (Reopen DD) move sites to/from this tab</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Property List - Completed Tab")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Property List (Completed Tab):
+┌────────────────────────────────────┐
+│ Due Diligence             [Filter] │
+├────────────────────────────────────┤
+│ Active | Completed                 │  ← Tab Navigation (Completed selected)
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Sunset Apartments  [Completed] │ │  ← Property Card
+│ │ 123 Main St, Dallas, TX 75001  │ │
+│ │ 12 of 12 inspections           │ │
+│ │ Completed 2 weeks ago          │ │
+│ │ Assigned to: Work Group A      │ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│ ┌────────────────────────────────┐ │
+│ │ Oak Ridge Condos   [Canceled]  │ │
+│ │ 456 Oak Ave, Austin, TX 78701  │ │
+│ │ 8 of 18 inspections            │ │
+│ │ Canceled yesterday             │ │
+│ │ Unassigned                     │ │
+│ └────────────────────────────────┘ │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764344: Story 06 - Site Detail -->
+<div class="work-item">
+<h1>Work Item 2764344: [Mobile DD] Site Detail Screen</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>view all details for a property site</strong> so that <strong>I can see property information, inspection status, and access site actions</strong>.</p>
+
+<h2>Description</h2>
+<p>Display comprehensive property details including property name, full address, status, dates, assigned work group, and inspection summary. Provides navigation to Inspection List and access to site actions via 3-dot context menu (assign, complete, cancel, reopen).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Property List, tap property card → Navigates to Site Detail screen.</li>
+<li><strong>Data Source</strong>: API <code>GET /DueDiligence/Property/{id}</code> returns property details.</li>
+<li><strong>Header Section</strong>:
+  <ul>
+    <li>Property Name (large, bold)</li>
+    <li>Status badge (New: blue, In Progress: yellow, Completed: green, Canceled: red)</li>
+    <li>3-dot context menu (top right) with actions (Story 12-15)</li>
+  </ul>
+</li>
+<li><strong>Property Details Section</strong>:
+  <ul>
+    <li>Full Address (multiline)</li>
+    <li>Created Date (absolute, e.g., "Created on 12/15/2023")</li>
+    <li>Completed/Canceled Date (if applicable, e.g., "Completed on 01/05/2024")</li>
+    <li>Assigned To: Work Group Name or "Unassigned" (gray italic)</li>
+  </ul>
+</li>
+<li><strong>Inspection Summary Section</strong>:
+  <ul>
+    <li>Total Inspections count (e.g., "12 inspections")</li>
+    <li>Progress breakdown: "X completed, Y in progress, Z incomplete" (conditional, only show non-zero counts)</li>
+    <li>"View Inspections" button → Navigates to Inspection List (Story 04)</li>
+  </ul>
+</li>
+<li><strong>Context Menu Actions</strong> (3-dot menu):
+  <ul>
+    <li><strong>Assign</strong> (Story 12): Visible for New/In Progress sites</li>
+    <li><strong>Complete</strong> (Story 13): Visible for New/In Progress sites</li>
+    <li><strong>Cancel</strong> (Story 14): Visible for New/In Progress sites</li>
+    <li><strong>Re-open</strong> (Story 15): Visible for Completed/Canceled sites</li>
+  </ul>
+</li>
+<li><strong>Back Button</strong>: Navigate back to Property List (Active or Completed Tab depending on source).</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>GET /DueDiligence/Property/{propertyId}</code></li>
+<li><strong>Response Schema</strong>: <code>{ propertyId, propertyName, address, status, createdDate, completedDate, canceledDate, workGroupName, totalInspections, completedInspections, inProgressInspections, incompleteInspections }</code></li>
+<li><strong>Context Menu Component</strong>: Native iOS action sheet or Android bottom sheet with dynamic options based on status.</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('propertyDetail', propertyId)</code> for data fetching, invalidate on status change.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Site Detail loads within 1 second (fast navigation from cached Property List data).</li>
+<li><strong>Performance</strong>: Cache property detail for 5 minutes, refetch on screen focus.</li>
+<li><strong>Accessibility</strong>: Screen title reads "Site Detail, Sunset Apartments, In Progress", context menu reads "Actions menu, 3 options".</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner "Unable to load property details. Tap to retry".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+site_detail: "Site Detail"
+property_details: "Property Details"
+inspections_summary: "Inspections"
+total_inspections: "{count} inspections"
+inspections_breakdown: "{completed} completed, {inProgress} in progress, {incomplete} incomplete"
+view_inspections: "View Inspections"
+created_on: "Created on {date}"
+completed_on: "Completed on {date}"
+canceled_on: "Canceled on {date}"
+assigned_to: "Assigned to: {workGroup}"
+unassigned: "Unassigned"
+actions_menu: "Actions"
+assign: "Assign"
+complete: "Complete"
+cancel: "Cancel"
+reopen: "Re-open"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 03 (Active Tab provides navigation source)</li>
+<li><strong>Blocks</strong>: Story 04 (Inspection List), Stories 12-15 (site actions)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Site Detail")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Site Detail Screen:
+┌────────────────────────────────────┐
+│ ← Site Detail              ⋮       │  ← 3-dot menu
+├────────────────────────────────────┤
+│ Sunset Apartments    [In Progress] │  ← Header
+├────────────────────────────────────┤
+│ Property Details                   │
+│                                    │
+│ 123 Main St, Suite 100             │
+│ Dallas, TX 75001                   │
+│                                    │
+│ Created on 12/15/2023              │
+│ Assigned to: Work Group A          │
+├────────────────────────────────────┤
+│ Inspections                        │
+│                                    │
+│ 12 inspections                     │
+│ 5 completed, 4 in progress,        │
+│ 3 incomplete                       │
+│                                    │
+│       [View Inspections]           │
+└────────────────────────────────────┘
+
+Context Menu (3-dot):
+┌────────────────────────────────────┐
+│ Assign                             │
+│ Complete                           │
+│ Cancel                             │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764348: Story 07 - Inspection Detail -->
+<div class="work-item">
+<h1>Work Item 2764348: [Mobile DD] Inspection Detail Screen</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>view inspection details and status</strong> so that <strong>I can start, resume, or review an inspection</strong>.</p>
+
+<h2>Description</h2>
+<p>Display inspection details including location name, inspection type, status, progress, dates, and provide access to perform the inspection. Status-dependent action buttons appear based on inspection status (Start for New, Resume for In Progress, View for Completed/Incomplete, Reopen for Canceled).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Inspection List, tap inspection card → Navigates to Inspection Detail screen.</li>
+<li><strong>Data Source</strong>: API <code>GET /DueDiligence/Inspection/{id}</code> returns inspection details.</li>
+<li><strong>Header Section</strong>:
+  <ul>
+    <li>Location Name (e.g., "Unit 101" or "Clubhouse")</li>
+    <li>Inspection Type (e.g., "Unit Inspection", "Common Area Inspection")</li>
+    <li>Status badge (In Progress: yellow, Completed: green, Incomplete: gray, Canceled: red)</li>
+  </ul>
+</li>
+<li><strong>Details Section</strong>:
+  <ul>
+    <li>Property Name (parent property)</li>
+    <li>Created Date (e.g., "Created on 12/15/2023")</li>
+    <li>Last Updated timestamp (relative, e.g., "Updated 2 hours ago")</li>
+    <li>Completed Date (if status "Completed", e.g., "Completed on 01/05/2024")</li>
+  </ul>
+</li>
+<li><strong>Progress Section</strong>:
+  <ul>
+    <li>Items Progress: "X of Y items" (e.g., "5 of 12 items completed")</li>
+    <li>Photos Count: "Z photos" (e.g., "15 photos")</li>
+  </ul>
+</li>
+<li><strong>Action Buttons</strong> (status-dependent):
+  <ul>
+    <li><strong>New</strong>: "Start Inspection" button → Navigates to Perform Inspection (Story 08/09)</li>
+    <li><strong>In Progress</strong>: "Resume Inspection" button → Navigates to Perform Inspection</li>
+    <li><strong>Completed</strong>: "View Checklist" button (read-only mode)</li>
+    <li><strong>Incomplete</strong>: "View Checklist" button (read-only mode)</li>
+    <li><strong>Canceled</strong>: "Reopen Inspection" button (requires confirmation)</li>
+  </ul>
+</li>
+<li><strong>Back Button</strong>: Navigate back to Inspection List.</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>GET /DueDiligence/Inspection/{inspectionId}</code></li>
+<li><strong>Response Schema</strong>: <code>{ inspectionId, locationName, inspectionType, status, propertyName, createdDate, lastUpdated, completedDate, itemsCompleted, totalItems, photoCount }</code></li>
+<li><strong>Status-Dependent Rendering</strong>: Use conditional rendering for action buttons based on <code>status</code> field.</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('inspectionDetail', inspectionId)</code> for data fetching, invalidate on status change.</li>
+<li><strong>Reopen Confirmation</strong>: Show native alert dialog "Reopen this inspection?" with "Yes" / "No" buttons.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Inspection Detail loads within 1 second, action buttons clearly labeled and prominent.</li>
+<li><strong>Performance</strong>: Cache inspection detail for 5 minutes, refetch on screen focus.</li>
+<li><strong>Accessibility</strong>: Screen title reads "Inspection Detail, Unit 101, In Progress", action button reads "Resume Inspection button, tap to continue".</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner "Unable to load inspection details. Tap to retry".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+inspection_detail: "Inspection Detail"
+unit_inspection: "Unit Inspection"
+common_area_inspection: "Common Area Inspection"
+property: "Property"
+created_on: "Created on {date}"
+last_updated: "Updated {time} ago"
+completed_on: "Completed on {date}"
+items_of: "{completed} of {total} items"
+photos_count: "{count} photos"
+start_inspection: "Start Inspection"
+resume_inspection: "Resume Inspection"
+view_checklist: "View Checklist"
+reopen_inspection: "Reopen Inspection"
+reopen_confirmation_title: "Reopen Inspection?"
+reopen_confirmation_message: "Are you sure you want to reopen this inspection?"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 04 (Inspection List provides navigation source)</li>
+<li><strong>Blocks</strong>: Story 08 (Perform Unit Inspection), Story 09 (Perform Common Area Inspection)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Inspection Detail")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Inspection Detail Screen (In Progress):
+┌────────────────────────────────────┐
+│ ← Inspection Detail                │
+├────────────────────────────────────┤
+│ Unit 101              [In Progress]│  ← Header
+│ Unit Inspection                    │
+├────────────────────────────────────┤
+│ Property: Sunset Apartments        │
+│ Created on 12/15/2023              │
+│ Updated 2 hours ago                │
+├────────────────────────────────────┤
+│ Progress                           │
+│ 5 of 12 items                      │
+│ 8 photos                           │
+├────────────────────────────────────┤
+│      [Resume Inspection]           │  ← Status-dependent button
+└────────────────────────────────────┘
+
+Inspection Detail Screen (Completed):
+┌────────────────────────────────────┐
+│ ← Inspection Detail                │
+├────────────────────────────────────┤
+│ Unit 101                [Completed]│
+│ Unit Inspection                    │
+├────────────────────────────────────┤
+│ Property: Sunset Apartments        │
+│ Created on 12/15/2023              │
+│ Completed on 01/05/2024            │
+├────────────────────────────────────┤
+│ Progress                           │
+│ 12 of 12 items                     │
+│ 15 photos                          │
+├────────────────────────────────────┤
+│        [View Checklist]            │  ← Read-only mode
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764350: Story 10 - New Inspection Event -->
+<div class="work-item">
+<h1>Work Item 2764350: [Mobile DD] Create New Inspection Event</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>create a new inspection event on mobile</strong> so that <strong>I can add inspections to existing properties</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable technicians to create new inspection events via a modal form. Form includes location type selection (Unit or Common Area), location name/number, and optional notes. This is a mobile-only feature.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Inspection List, tap "+" FAB button (bottom right) → Opens "New Inspection Event" modal.</li>
+<li><strong>Form Fields</strong>:
+  <ul>
+    <li><strong>Inspection Type</strong> (required): Radio buttons "Unit Inspection" or "Common Area Inspection" (default: Unit)</li>
+    <li><strong>Location Name/Number</strong> (required): Text input, placeholder changes based on type:
+      <ul>
+        <li>Unit: "Unit Number (e.g., 101, 202A)"</li>
+        <li>Common Area: "Location Name (e.g., Clubhouse, Pool Area)"</li>
+      </ul>
+    </li>
+    <li><strong>Notes</strong> (optional): Multi-line text input, max 500 characters</li>
+  </ul>
+</li>
+<li><strong>Validation</strong>:
+  <ul>
+    <li>Inspection Type required (default selected)</li>
+    <li>Location Name/Number required, max 50 characters</li>
+    <li>"Create" button disabled until validation passes</li>
+  </ul>
+</li>
+<li><strong>API Call</strong>: <code>POST /DueDiligence/Property/{id}/Inspection</code> with form data → Returns <code>{ inspectionId, locationId }</code></li>
+<li><strong>Success Flow</strong>: Toast "Inspection created", modal closes, Inspection List refreshes, new inspection appears at top.</li>
+<li><strong>Error Handling</strong>: If API fails, show error banner in modal "Unable to create inspection. Please try again".</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>POST /DueDiligence/Property/{propertyId}/Inspection</code> with body <code>{ inspectionType, locationName, notes }</code></li>
+<li><strong>Modal Type</strong>: Bottom sheet (iOS) or full-screen modal (Android)</li>
+<li><strong>Conditional Placeholder</strong>: Use dynamic placeholder text based on selected Inspection Type radio button.</li>
+<li><strong>TanStack Query</strong>: Use <code>useMutation('createInspection')</code> for API call, invalidate Inspection List query on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Form auto-scrolls to first validation error, "Create" button shows loading spinner during API call.</li>
+<li><strong>Performance</strong>: Inspection creation completes within 2 seconds, modal closes smoothly after success.</li>
+<li><strong>Accessibility</strong>: All form fields have labels read by VoiceOver/TalkBack, radio buttons grouped as "Inspection Type, 2 options".</li>
+<li><strong>Error Handling</strong>: Network timeout shows "Request timed out. Check your connection and try again".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+new_inspection_event: "New Inspection Event"
+inspection_type: "Inspection Type"
+unit_inspection: "Unit Inspection"
+common_area_inspection: "Common Area Inspection"
+location_name_number: "Location Name/Number"
+unit_number_placeholder: "Unit Number (e.g., 101, 202A)"
+location_name_placeholder: "Location Name (e.g., Clubhouse, Pool Area)"
+notes: "Notes"
+create: "Create"
+creating: "Creating..."
+inspection_created_success: "Inspection created successfully"
+validation_required: "This field is required"
+error_create_inspection: "Unable to create inspection. Please try again."
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 04 (Inspection List provides FAB button)</li>
+<li><strong>Related</strong>: Story 11 (New Prospective Site) uses similar form pattern</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Creating Inspection Events")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+New Inspection Event Modal:
+┌────────────────────────────────────┐
+│ New Inspection Event          [X]  │
+├────────────────────────────────────┤
+│ Inspection Type *                  │
+│ ○ Unit Inspection                  │
+│ ⬤ Common Area Inspection           │  ← Selected
+│                                    │
+│ Location Name/Number *             │
+│ [Clubhouse                     ]   │  ← Dynamic placeholder
+│                                    │
+│ Notes                              │
+│ [                              ]   │
+│ [                              ]   │
+│                                    │
+│        [Create Inspection]         │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764351: Story 12 - Assign Work Group -->
+<div class="work-item">
+<h1>Work Item 2764351: [Mobile DD] Assign Work Group and Technicians</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence manager</strong>, I want to <strong>assign work groups and technicians to properties</strong> so that <strong>I can manage who performs inspections</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable assigning or re-assigning work groups and technicians to properties via a BottomSheet modal accessed from Site Detail 3-dot menu. Form includes dependent dropdowns (Work Group → Technician) with validation.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Site Detail, tap 3-dot menu → "Assign" option → Opens "Assign Work Group" BottomSheet.</li>
+<li><strong>Form Fields</strong>:
+  <ul>
+    <li><strong>Work Group</strong> (required): Dropdown populated from API <code>GET /WorkGroups</code>, alphabetical, unique work groups only</li>
+    <li><strong>Technician</strong> (required): Dropdown populated from API <code>GET /Technicians?workGroupId={id}</code>, disabled until Work Group selected, format "Technician Name – Property Name", only technicians with OneSite login</li>
+  </ul>
+</li>
+<li><strong>Re-assignment</strong>: If site already assigned, pre-populate current values, title changes to "Re-Assign Work Group".</li>
+<li><strong>Validation</strong>: Both dropdowns required, "Assign" button disabled until both selected.</li>
+<li><strong>API Call</strong>: <code>POST /Property/{siteId}/Assign</code> with <code>{ siteId, workGroupId, technicianId }</code></li>
+<li><strong>Success Flow</strong>: Toast "Work group assigned", invalidate queries, dismiss BottomSheet, Site Detail shows updated assignment.</li>
+<li><strong>Active Tab Integration</strong>: PropertyLocationCard displays "Assigned To: {Work Group Name}" or "Unassigned" (gray italic).</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoints</strong>:
+  <ul>
+    <li><code>GET /WorkGroups</code> - Returns array of work groups (deduplicated across PMC sites)</li>
+    <li><code>GET /Technicians?workGroupId={id}</code> - Returns technicians filtered by work group</li>
+    <li><code>POST /Property/{siteId}/Assign</code> - Assigns work group and technician</li>
+  </ul>
+</li>
+<li><strong>Dependent Dropdown Logic</strong>: Technician dropdown disabled until Work Group selected, reloads when Work Group changes (lazy API loading).</li>
+<li><strong>TanStack Query</strong>: Use <code>useQuery('workGroups')</code> and <code>useQuery('technicians', workGroupId)</code>, invalidate Property queries on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Work Group dropdown loads within 1 second, Technician dropdown loads within 500ms after Work Group selected.</li>
+<li><strong>Performance</strong>: Cache work groups for 10 minutes, technicians for 5 minutes.</li>
+<li><strong>Accessibility</strong>: Dropdowns read "Work Group dropdown, 5 options", "Technician dropdown, disabled until Work Group selected".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+assign_work_group: "Assign Work Group"
+reassign_work_group: "Re-Assign Work Group"
+work_group: "Work Group"
+technician: "Technician"
+select_work_group: "Select Work Group"
+select_technician: "Select Technician"
+assign: "Assign"
+assigning: "Assigning..."
+work_group_assigned_success: "Work group assigned successfully"
+assigned_to: "Assigned to: {workGroup}"
+unassigned: "Unassigned"
+validation_required: "This field is required"
+error_assign: "Unable to assign work group. Please try again."
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 06 (Site Detail menu), Story 03 (Active Tab display)</li>
+<li><strong>Related</strong>: Story 11 (New Prospective Site) uses same dropdown patterns</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Assigning Work Groups")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Assign Work Group BottomSheet:
+┌────────────────────────────────────┐
+│ Assign Work Group             [X]  │
+├────────────────────────────────────┤
+│ Work Group *                       │
+│ [Select Work Group ▼           ]   │
+│                                    │
+│ Technician *                       │
+│ [Select Technician ▼           ]   │  ← Disabled until WG selected
+│                                    │
+│             [Assign]               │  ← Disabled until both selected
+└────────────────────────────────────┘
+
+After Work Group Selected:
+┌────────────────────────────────────┐
+│ Assign Work Group             [X]  │
+├────────────────────────────────────┤
+│ Work Group *                       │
+│ [Work Group A ▼                ]   │  ← Selected
+│                                    │
+│ Technician *                       │
+│ [John Doe – Property 123 ▼     ]   │  ← Enabled, format shown
+│                                    │
+│             [Assign]               │  ← Enabled after both selected
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764352: Story 13 - Complete Due Diligence -->
+<div class="work-item">
+<h1>Work Item 2764352: [Mobile DD] Complete Due Diligence Site</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence technician</strong>, I want to <strong>mark a site as complete</strong> so that <strong>it moves to the Completed Tab for review</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable marking sites as complete via confirmation Alert accessed from Site Detail 3-dot menu. Site and in-progress inspections transition to "Completed" status, site moves to Completed Tab.</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Site Detail, tap 3-dot menu → "Complete" option (visible for New/In Progress sites only) → Alert dialog.</li>
+<li><strong>Confirmation Pattern</strong>: React Native Alert:
+  <ul>
+    <li>Title: "Complete Due Diligence?"</li>
+    <li>Message: "You are about to complete {propertyName}. Any open inspections will be marked as incomplete. Do you wish to continue?"</li>
+    <li>Buttons: "Cancel" (default gray), "Complete" (primary blue)</li>
+  </ul>
+</li>
+<li><strong>API Call</strong>: <code>POST /Property/{siteId}/Complete</code></li>
+<li><strong>Backend Logic</strong>:
+  <ul>
+    <li>Site status → "Completed"</li>
+    <li>Completed Date timestamp recorded (server-side)</li>
+    <li>In-Progress inspections → "Incomplete" status</li>
+    <li>Completed inspections remain "Completed" (no change)</li>
+  </ul>
+</li>
+<li><strong>Success Flow</strong>: Toast "Site marked complete", invalidate queries, site moves Active Tab → Completed Tab, navigate back to Active Tab.</li>
+<li><strong>Display Updates</strong>:
+  <ul>
+    <li>Completed Tab: Green "Completed" badge, Completed Date displayed (e.g., "Completed 12/15/2023")</li>
+    <li>Site Detail: 3-dot menu no longer shows "Complete", shows "Re-open" instead (Story 15)</li>
+  </ul>
+</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>POST /Property/{siteId}/Complete</code> returns <code>{ completedDate }</code></li>
+<li><strong>Alert Pattern</strong>: Use React Native <code>Alert.alert()</code> for confirmation.</li>
+<li><strong>TanStack Query</strong>: Invalidate Property List and Site Detail queries on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Alert prevents accidental completion, API call completes within 2 seconds.</li>
+<li><strong>Performance</strong>: Atomic backend updates (site + all inspections), server-side timestamp.</li>
+<li><strong>Accessibility</strong>: Alert reads "Complete Due Diligence alert, 2 buttons, Cancel, Complete".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+complete_due_diligence_title: "Complete Due Diligence?"
+complete_due_diligence_message: "You are about to complete {propertyName}. Any open inspections will be marked as incomplete. Do you wish to continue?"
+complete: "Complete"
+completing: "Completing..."
+site_completed_success: "Site marked complete successfully"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 06 (menu), Story 03 (Active Tab source), Story 05 (Completed Tab destination)</li>
+<li><strong>Related</strong>: Story 15 (Reopen) is inverse action</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Completing Sites")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Confirmation Alert:
+┌────────────────────────────────────┐
+│ Complete Due Diligence?            │
+│                                    │
+│ You are about to complete Sunset   │
+│ Apartments. Any open inspections   │
+│ will be marked as incomplete. Do   │
+│ you wish to continue?              │
+│                                    │
+│      [Cancel]     [Complete]       │
+│                      ⬆ Primary     │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764354: Story 14 - Cancel Due Diligence -->
+<div class="work-item">
+<h1>Work Item 2764354: [Mobile DD] Cancel Due Diligence Site</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence manager</strong>, I want to <strong>cancel a site</strong> so that <strong>ALL inspections are canceled and the site is marked as unrecoverable</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable canceling sites via destructive action Alert accessed from Site Detail 3-dot menu. ALL inspections (including completed ones) transition to "Canceled" status, site moves to Completed Tab with "Canceled" badge. This action cannot be undone (explicit warning).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Site Detail, tap 3-dot menu → "Cancel" option (visible for New/In Progress sites only) → Destructive Alert dialog.</li>
+<li><strong>Destructive Pattern</strong>: React Native Alert:
+  <ul>
+    <li>Title: "Cancel Due Diligence?"</li>
+    <li>Message: "You are about to cancel {propertyName}. Any open inspections will be canceled. This action cannot be undone. Do you wish to continue?"</li>
+    <li>Buttons: "Keep Working" (default gray), "Cancel Site" (destructive red)</li>
+  </ul>
+</li>
+<li><strong>API Call</strong>: <code>POST /Property/{siteId}/Cancel</code></li>
+<li><strong>Backend Logic</strong>:
+  <ul>
+    <li>Site status → "Canceled"</li>
+    <li>Canceled Date timestamp recorded (server-side)</li>
+    <li>ALL inspections → "Canceled" status (including Completed, In Progress, Incomplete)</li>
+    <li>Canceled inspections become read-only (cannot be edited)</li>
+  </ul>
+</li>
+<li><strong>Success Flow</strong>: Toast "Site canceled", invalidate queries, site moves Active Tab → Completed Tab, navigate back to Active Tab.</li>
+<li><strong>Display Updates</strong>:
+  <ul>
+    <li>Completed Tab: Gray or red "Canceled" badge, Canceled Date displayed (e.g., "Canceled 12/15/2023")</li>
+    <li>Site Detail: 3-dot menu no longer shows "Cancel" or "Complete", may show "Re-open" if business rules allow</li>
+  </ul>
+</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>POST /Property/{siteId}/Cancel</code> returns <code>{ canceledDate }</code></li>
+<li><strong>Destructive Alert Pattern</strong>: Use React Native <code>Alert.alert()</code> with red "Cancel Site" button, explicit "cannot be undone" warning.</li>
+<li><strong>TanStack Query</strong>: Invalidate Property List and Site Detail queries on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Destructive action styling (red button, strong warning message), API call completes within 2 seconds.</li>
+<li><strong>Performance</strong>: Atomic backend updates (site + all inspections), server-side timestamp.</li>
+<li><strong>Accessibility</strong>: Alert reads "Cancel Due Diligence alert, destructive action, 2 buttons, Keep Working, Cancel Site".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+cancel_due_diligence_title: "Cancel Due Diligence?"
+cancel_due_diligence_message: "You are about to cancel {propertyName}. Any open inspections will be canceled. This action cannot be undone. Do you wish to continue?"
+cancel_site: "Cancel Site"
+keep_working: "Keep Working"
+site_canceled_success: "Site canceled successfully"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 06 (menu), Story 03 (Active source), Story 05 (Completed destination)</li>
+<li><strong>Related</strong>: Story 15 (Reopen may allow reopening canceled sites per business rules)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Canceling Sites")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Destructive Alert:
+┌────────────────────────────────────┐
+│ Cancel Due Diligence?              │
+│                                    │
+│ You are about to cancel Sunset     │
+│ Apartments. Any open inspections   │
+│ will be canceled. This action      │
+│ cannot be undone. Do you wish to   │
+│ continue?                          │
+│                                    │
+│  [Keep Working]  [Cancel Site]     │
+│                      ⬆ Destructive │
+│                          (Red)     │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<!-- Work Item 2764356: Story 15 - Reopen Due Diligence -->
+<div class="work-item">
+<h1>Work Item 2764356: [Mobile DD] Reopen Due Diligence Site</h1>
+
+<h2>Story</h2>
+<p>As a <strong>Due Diligence manager</strong>, I want to <strong>reopen completed or canceled sites</strong> so that <strong>I can resume work if needed</strong>.</p>
+
+<h2>Description</h2>
+<p>Enable reopening completed/canceled sites via confirmation Alert accessed from Site Detail 3-dot menu. Site transitions to "In Progress" status, "Incomplete" inspections restore to "In Progress", site moves to Active Tab. Original Created Date preserved (NOT updated).</p>
+
+<h2>Acceptance Criteria</h2>
+<ul>
+<li><strong>Access</strong>: From Site Detail, tap 3-dot menu → "Re-open" option (visible for Completed/Canceled sites only) → Confirmation Alert.</li>
+<li><strong>Restoration Pattern</strong>: React Native Alert:
+  <ul>
+    <li>Title: "Reopen Due Diligence?"</li>
+    <li>Message: "You are about to reopen {propertyName}. Incomplete inspections will be placed back in progress. Do you wish to continue?"</li>
+    <li>Buttons: "Cancel" (default gray), "Reopen" (primary blue)</li>
+  </ul>
+</li>
+<li><strong>API Call</strong>: <code>POST /Property/{siteId}/Reopen</code></li>
+<li><strong>Backend Logic</strong> (Selective Restoration):
+  <ul>
+    <li>Site status → "In Progress"</li>
+    <li>"Incomplete" inspections → "In Progress" (resumable)</li>
+    <li>"Completed" inspections → remain "Completed" (no change)</li>
+    <li>"Canceled" inspections → remain "Canceled" (no change)</li>
+    <li>Original Created Date preserved (NOT updated to reopen date)</li>
+  </ul>
+</li>
+<li><strong>Success Flow</strong>: Toast "Site reopened", invalidate queries, site moves Completed Tab → Active Tab, navigate to Active Tab.</li>
+<li><strong>Display Updates</strong>:
+  <ul>
+    <li>Active Tab: Yellow "In Progress" badge, original Created Date displayed</li>
+    <li>Site Detail: 3-dot menu no longer shows "Re-open", shows context-appropriate actions (Complete, Cancel, Assign)</li>
+  </ul>
+</li>
+</ul>
+
+<h2>Technical Notes</h2>
+<ul>
+<li><strong>API Endpoint</strong>: <code>POST /Property/{siteId}/Reopen</code></li>
+<li><strong>Alert Pattern</strong>: Use React Native <code>Alert.alert()</code> for confirmation.</li>
+<li><strong>Scope Note</strong>: Site-level reopen (entire site), different from Story 07 inspection-level reopen.</li>
+<li><strong>TanStack Query</strong>: Invalidate Property List and Site Detail queries on success.</li>
+</ul>
+
+<h2>Non-functional Requirements</h2>
+<ul>
+<li><strong>UX Expectations</strong>: Alert prevents accidental reopening, API call completes within 2 seconds.</li>
+<li><strong>Performance</strong>: Selective status restoration (only "Incomplete" → "In Progress"), preserves Created Date for audit trail.</li>
+<li><strong>Accessibility</strong>: Alert reads "Reopen Due Diligence alert, 2 buttons, Cancel, Reopen".</li>
+</ul>
+
+<h2>Translation Keys</h2>
+<pre>
+reopen_due_diligence_title: "Reopen Due Diligence?"
+reopen_due_diligence_message: "You are about to reopen {propertyName}. Incomplete inspections will be placed back in progress. Do you wish to continue?"
+reopen: "Reopen"
+reopening: "Reopening..."
+site_reopened_success: "Site reopened successfully"
+</pre>
+
+<h2>Dependencies</h2>
+<ul>
+<li><strong>Depends On</strong>: Story 06 (menu), Story 05 (Completed source), Story 03 (Active destination)</li>
+<li><strong>Related</strong>: Inverse of Stories 13 (Complete) and 14 (Cancel)</li>
+</ul>
+
+<h2>Links</h2>
+<ul>
+<li><strong>Mobile DD Documentation</strong>: <code>tasks/due-diligence-restructure-2445168/mobile-due-diligence-documentation.md</code> (Section: "Reopening Sites")</li>
+<li><strong>API Inventory</strong>: <code>ai-docs/api-inventory.md</code> (DD API)</li>
+</ul>
+
+<h2>Mockups & Designs</h2>
+<pre>
+Confirmation Alert:
+┌────────────────────────────────────┐
+│ Reopen Due Diligence?              │
+│                                    │
+│ You are about to reopen Sunset     │
+│ Apartments. Incomplete inspections │
+│ will be placed back in progress.   │
+│ Do you wish to continue?           │
+│                                    │
+│      [Cancel]      [Reopen]        │
+│                      ⬆ Primary     │
+└────────────────────────────────────┘
+</pre>
+
+</div>
+
+<hr class="separator">
+
+<p><strong>End of Work Item Updates</strong></p>
+<p><strong>Total:</strong> 17 work items updated with comprehensive content including Non-functional Requirements, Mockups & Designs, Technical Notes, Test Cases, Dependencies, Links, and Translation Keys.</p>
+
+</body>
+</html>

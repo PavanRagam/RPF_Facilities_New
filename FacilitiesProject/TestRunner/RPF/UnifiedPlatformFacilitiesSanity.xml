@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <!--<parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>-->
+
+
+    <test verbose="1" name="Sanity_Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.UnifiedPlatformFacilitiesTests">
+                <methods>
+                    <include name="UnifiedFacilities_2701729"/>
+                    <include name="UnifiedFacilities_2703655"/>
+                    <include name="UnifiedFacilities_2708592"/>
+                    <include name="UnifiedFacilities_2729150"/>
+                    <include name="UnifiedFacilities_2729180"/>
+
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

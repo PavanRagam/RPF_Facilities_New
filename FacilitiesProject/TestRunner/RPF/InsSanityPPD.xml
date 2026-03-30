@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <!-- <include name="Ins_791898"/>-->
+                    <include name="Ins_Prod_791950"/>
+                    <include name="Ins_Prod_791954"/>
+                    <include name="Ins_Prod_1446725"/>
+                    <include name="Ins_Prod_806117"/>
+                    <!-- <include name="Ins_831137"/>-->
+                    <include name="Ins_Prod_810926"/>
+                    <include name="Ins_Prod_1102988"/>
+                    <!-- <include name="Ins_Prod_1446728"/>-->
+                    <include name="Ins_Prod_1063439"/>
+                    <include name="Ins_Prod_1063464"/>
+                    <include name="Ins_Prod_1063651"/>
+                    <include name="Ins_Prod_1992738"/>
+                    <include name="Ins_Prod_1985571"/>
+                    <include name="Ins_Prod_2155656"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

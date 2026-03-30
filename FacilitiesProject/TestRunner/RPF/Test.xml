@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="4">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+<!--    <parameter name="planid" value="${planid}"/>-->
+<!--    <parameter name="suiteid" value="${suiteid}"/>-->
+
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+
+<!--                    <include name="Ins_1986541"/>-->
+<!--                    <include name="Ins_1986542"/>-->
+<!--                    <include name="Ins_1986550"/>-->
+<!--                    <include name="Ins_1986551"/>-->
+<!--                    <include name="Ins_1986552"/>-->
+<!--                    <include name="Ins_1986553"/>-->
+<!--                    <include name="Ins_1987849"/>-->
+                        <include name="Ins_1986533"/>
+<!--                        <include name="Ins_1986553"/>-->
+<!--                    <include name="Ins_1987854"/>-->
+<!--                    <include name="Ins_1987855"/>-->
+<!--                    <include name="Ins_1987857"/>-->
+<!--                    <include name="Ins_1987946"/>-->
+<!--                    <include name="Ins_1987945"/>-->
+                </methods>
+            </class>
+
+<!--            <class name="com.rp.facilities.scripts.InventoryTests">-->
+<!--                <methods>-->
+
+<!--                <include name="Inv_1063179"/>-->
+<!--                    <include name="Inv_1063180"/>-->
+<!--                    <include name="Inv_1063212"/>-->
+<!--                    <include name="Inv_1063223"/>-->
+<!--                    <include name="Inv_1341370"/>-->
+<!--                    <include name="Inv_1547094"/>-->
+<!--                   </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.ServiceRequestsTests">-->
+<!--            <methods>-->
+<!--                <include name="SR_954377"/>-->
+<!--                <include name="SR_1021550"/>-->
+<!--                <include name="SR_1748855"/>-->
+<!--                <include name="SR_1063866"/>-->
+<!--                <include name="SR_1941360"/>-->
+<!--                <include name="SR_1499977"/>-->
+<!--                <include name="SR_1583996"/>-->
+<!--                <include name="SR_1606388"/>-->
+<!--                <include name="SR_1681585"/>-->
+<!--                <include name="SR_1748855"/>-->
+<!--                <include name="SR_1748856"/>-->
+<!--                <include name="SR_1836309"/>-->
+<!--                <include name="SR_1836311"/>-->
+<!--                <include name="SR_1836312"/>-->
+<!--                <include name="SR_1836313"/>-->
+<!--                     <include name="SR_907745"/>-->
+
+<!--            </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">-->
+<!--                <methods>-->
+
+<!--                    <include name="MRB_1063516"/>-->
+
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.DashBoardTests">-->
+<!--                <methods>-->
+<!--                    <include name="DB_1341364"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.TurnBoardTests">-->
+<!--                <methods>-->
+<!--&lt;!&ndash;                    <include name="TB_1341369"/>&ndash;&gt;-->
+<!--                    <include name="TB_1034578"/>-->
+<!--                    <include name="TB_1034580"/>-->
+<!--                    <include name="TB_1034582"/>-->
+<!--                    <include name="TB_1034585"/>-->
+<!--                    <include name="TB_973953"/>-->
+<!--                    <include name="TB_1034570"/>-->
+
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.AssetsTests">-->
+<!--                <methods>-->
+<!--                <include name="Asset_1063341"/>-->
+
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.CalendarTests">-->
+<!--                <methods>-->
+<!--&lt;!&ndash;                    <include name="CAL_974914"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CAL_1034569"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CAL_1034577"/>&ndash;&gt;-->
+<!--                    <include name="CAL_1341365"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="com.rp.facilities.scripts.ChargeApprovalsTests">-->
+<!--                <methods>-->
+<!--&lt;!&ndash;                    <include name="CA_917806"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CA_1575055"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CA_1527947"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CA_1527978"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CA_917873"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="CA_917876"/>&ndash;&gt;-->
+<!--                    <include name="CA_923694"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+
+<!--            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">-->
+<!--                <methods>-->
+<!--&lt;!&ndash;                    <include name="MRB_907746"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="MRB_907745"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="MRB_1359493"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <include name="MRB_907746"/>&ndash;&gt;-->
+<!--                    <include name="Excel1730590"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+        </classes>
+    </test>
+</suite>

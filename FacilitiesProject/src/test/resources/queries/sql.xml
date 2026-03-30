@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+	
+
+	<entry key="getUnitNumber">
+	 <![CDATA[	 
+		Select * from WorkOrder where woID = ?
+	 ]]>
+	</entry>
+
+	<entry key="assetCount">
+		<![CDATA[
+				 select COUNT(astID) as number from Asset where astPurchaseDate>getDate()-10 and astPurchaseDate <getDate()+10
+	 ]]>
+	</entry>
+
+	<entry key="chargeCount">
+		<![CDATA[
+				select COUNT(FacilitiesChargeID) as number from facilitiescharge where CreateDate>'2022-02-02' and CreateDate <'2025-01-01' and StatusCode='PENDING']]>
+	</entry>
+
+	<entry key="insCreatedDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where inseCreationDate >='2023-01-01' and inseCreationDate <= ? and inseStatus  in ('8','9')
+	 ]]>
+	</entry>
+
+	<entry key="insCompDueDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where inseDueDate >='2023-01-01' and inseDueDate <= ? and inseStatus  in ('8','9')
+	 ]]>
+	</entry>
+
+	<entry key="insCompScheduleDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where inseScheduledDate >='2023-01-01' and inseScheduledDate <= ? and inseStatus in ('8','9')
+	 ]]>
+	</entry>
+	<entry key="insCompletedDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where insesDateCompleted >='2023-01-01' and insesDateCompleted <= ? and inseStatus not in ('8','9')
+	 ]]>
+	</entry>
+
+	<entry key="insCompletedDueDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where inseDueDate >='2023-01-01' and inseDueDate <= ? and inseStatus not in ('8','9')
+	 ]]>
+	</entry>
+	<entry key="insCompletedScheduleDate">
+		<![CDATA[
+		select COUNT(inseStatus) as number from inspectionsEvent where inseScheduledDate >='2023-01-01' and inseScheduledDate <= ? and inseStatus not in ('8','9')
+	 ]]>
+	</entry>
+
+	<entry key="SRNumber">
+		<![CDATA[
+		select srNumber from ServiceRequest where srID in (select srId from workorder where woServiceComments='MobileAuto')order by servrDate desc
+
+	 ]]>
+	</entry>
+
+	<entry key="INSNumber">
+		<![CDATA[
+		Select insesID from InspectionsEventSchedule where insesNotes='MobileAuto' order by insesCreationDate desc
+
+	 ]]>
+	</entry>
+	<entry key="AssetNumber">
+		<![CDATA[
+		Select astNumber from Asset where astNotes='MobileAuto' order by astCreateDate desc
+	 ]]>
+	</entry>
+
+	<entry key="MR">
+		<![CDATA[
+		Select unitID,srNumber,*  from ServiceRequest where srid in
+(Select srID  from makeReadyrequest Where codeMRCurrentStatusCode=1 and  mrrCreatedBy='92574609') order by servrDate desc
+	 ]]>
+	</entry>
+
+	<entry key="MRNumber">
+		<![CDATA[
+		Select bldgId,unitNumber from unit where unitId =?
+]]>
+	</entry>
+
+	<entry key="DD">
+		<![CDATA[
+		Select top 1 PropertyName from rpf.Property where CreateBy ='92574609' order by CreateDate desc
+]]>
+	</entry>
+
+	<entry key="DeleteMR">
+		<![CDATA[
+
+		Update MakeReadyRequest set codeMRCurrentStatusCode = 3, mrrMadeReadyBit = 1
+		 where codeMRCurrentStatusCode = 1 AND mrrMadeReadyBit = 0
+]]>
+	</entry>
+	<entry key="DeleteInsTemp">
+		<![CDATA[
+
+	delete InspectionsTemplateHistory where insID in( select insID from inspectionstemplate where insName='Auto')
+delete inspectionstemplateitems where insID in( select insID from inspectionstemplate where insName='Auto')
+delete inspectionstemplate where insID in( select insID from inspectionstemplate where insName='Auto')
+]]>
+	</entry>
+
+	<entry key="isDeferredActive">
+		<![CDATA[
+		Select count(isDeferred) as number from WorkOrder where isDeferred = 1 and codeSICurrentStatusCode in (1,2)and mrrID is null
+	 ]]>
+	</entry>
+	<entry key="isDeferredComp">
+		<![CDATA[
+		Select count(isDeferred) as number from WorkOrder where isDeferred = 1 and codeSICurrentStatusCode in (3,4)and mrrID is null
+	 ]]>
+	</entry>
+
+	<entry key="centralInsDB">
+		<![CDATA[
+		select count(*) as number from InspectionsEvent where InseStatus not in (10,11) and allowResidentInspection = 0
+	 ]]>
+	</entry>
+	<entry key="centralSRDB">
+		<![CDATA[
+		select COUNT(*)as number from workorder where codeSICurrentStatusCode NOT IN (3,4) AND mrrID IS NULL
+	 ]]>
+	</entry>
+
+	<entry key="insCreation">
+		<![CDATA[
+			DECLARE
+			@InternalEntityID	VARCHAR(10)=N'4341841',
+			@InternalUserID		VARCHAR(10)=N'1',
+			@InternalSiteID		VARCHAR(10)=N'4341846',
+			@inspectionId		NUMERIC,
+			@residentName		VARCHAR(100) = '',
+			@leaID				NUMERIC = 96,
+			@InseID				NUMERIC
+
+			DECLARE @insID				INT = 8,
+					@templateTypeId		INT = 4 ,
+					@unitID				NUMERIC =12,
+					@startDate			DATETIME = '01/01/2026',
+					@endDate			DATETIME = '12/24/2026',
+					@recurPattern		VARCHAR(100)= '* * * * * * * * * *' ,
+					@frequency			VARCHAR(100) = 'Once',
+					@creationDate		DATETIME ='01/01/2026' ,
+					@createdBy			NUMERIC =1,
+					@insesNote			VARCHAR(255)= '',
+					@inseScheduledDate	DATETIME = '01/11/2026' ,
+					@dueDate			DATETIME = '12/24/2026',
+					@status				INT = 9,
+					@checklist			XML
+
+			BEGIN TRY
+					SET @checklist = N'
+									<root>
+										<Info>
+											<ChecklistInfo id="insID">' + CONVERT(VARCHAR,@insID) + '</ChecklistInfo>
+											<ChecklistInfo id="insTemplateTypeID">' + CONVERT(VARCHAR,@templateTypeId) + '</ChecklistInfo>
+											<ChecklistInfo id="insesEventType">2</ChecklistInfo>
+											<ChecklistInfo id="astID" />
+											<ChecklistInfo id="unitID">' + CONVERT(VARCHAR,@unitID) + '</ChecklistInfo>
+											<ChecklistInfo id="caID" />
+											<ChecklistInfo id="aptID" />
+											<ChecklistInfo id="insesStartDate">' + CONVERT(VARCHAR,@startDate,101) + '</ChecklistInfo>
+											<ChecklistInfo id="insesEndDate">' + CONVERT(VARCHAR,@endDate,101) + '</ChecklistInfo>
+											<ChecklistInfo id="insesRecurrencePattern">' + @recurPattern + '</ChecklistInfo>
+											<ChecklistInfo id="insesFrequency">' + @frequency + '</ChecklistInfo>
+											<ChecklistInfo id="insesRecurrenceLimit" />
+											<ChecklistInfo id="insesCreationDate">' + CONVERT(VARCHAR,@creationDate,101) + '</ChecklistInfo>
+											<ChecklistInfo id="insesCreatedBy">' + CONVERT(VARCHAR,@createdBy) + '</ChecklistInfo>
+											<ChecklistInfo id="insesNotes">' + ISNULL(@insesNote,'') + '</ChecklistInfo>
+											<ChecklistInfo id="inseScheduledDate">' + CONVERT(VARCHAR,@inseScheduledDate,101) + '</ChecklistInfo>
+											<ChecklistInfo id="inseDueDate">' + CONVERT(VARCHAR,@dueDate,101) + '</ChecklistInfo>
+											<ChecklistInfo id="inseStatus">' + CONVERT(VARCHAR,@status) + '</ChecklistInfo>
+											<ChecklistInfo id="setID" />
+											<ChecklistInfo id="wgID" />
+											<ChecklistInfo id="insesResidentName">' + ISNULL(@residentName,'') + '</ChecklistInfo>
+											<ChecklistInfo id="leaID">' +  ISNULL(CONVERT(VARCHAR,@leaID),'') + '</ChecklistInfo>
+											<ChecklistInfo id="makeReadyRequestId" />
+										</Info>
+										<Checklist />
+									</root>
+									'
+					EXEC uspInspectionsNewEventSchedule
+								@InternalEntityID=@InternalEntityID,
+								@InternalUserID=@InternalUserID,
+								@InternalSiteID=@InternalSiteID,
+								@ChecklistXML= @checklist,
+								@LogSource=N'3'
+				END TRY
+				BEGIN CATCH
+					SELECT 'ERROR: ' + ERROR_MESSAGE()
+				END CATCH
+		]]>
+	</entry>
+
+	<entry key="getInsID">
+		<![CDATA[
+		select * from InspectionsEvent where InseID = <InspectionsEventID>;
+	 ]]>
+	</entry>
+
+    <entry key="getInseciID">
+        <![CDATA[
+		Select * from InspectionsEventChecklistItem where inseciParentID Is not Null and inseId=<inseID>;
+	 ]]>
+    </entry>
+
+    <entry key="uploadPhotos">
+        <![CDATA[
+    INSERT INTO InspectionsEventChecklistItemImages (inseciID, imageURL, isEnabled, CreateDate, OSSiteID)
+    VALUES (<inseciID>, 'rpapi.myleasestar.com/OneSite/Facilities/PreventMaintenance/ChecklistImage/4341846/f908f9fa-2d1c-4f06-89e0-4b5e3f6a0064.jpeg',1,'2026-01-01',<siteID>);
+    ]]>
+    </entry>
+	<entry key="enableDisableCompanyAIFlag">
+		<![CDATA[
+		update RPF.CompanyLevelSettings set FacilitiesStaffAiEnabled = <value>;
+		select FacilitiesStaffAiEnabled, *  from RPF.CompanyLevelSettings;
+		]]>
+	</entry>
+	<entry key="srToggleStatus">
+		<![CDATA[
+		Select includeOnHoldTimesFromDaysOpen, * from SiteFacilityGeneralSetup;
+		]]>
+	</entry>
+	<entry key="updateSRToggle">
+		<![CDATA[
+	update SiteFacilityGeneralSetup set includeOnHoldTimesFromDaysOpen = <value>;
+	Select includeOnHoldTimesFromDaysOpen, * from SiteFacilityGeneralSetup;
+	]]>
+	</entry>
+</properties>

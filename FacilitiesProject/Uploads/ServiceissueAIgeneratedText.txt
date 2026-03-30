@@ -1,0 +1,11 @@
+Troubleshooting: Cable TV - Cable TV Does Not Work
+Safety First
+Only check visible connections and controls on your cable TV box and television; do not attempt to open or disassemble any equipment.
+Avoid handling any cables or plugs with wet hands or in damp areas.
+If unsure or uncomfortable with any step, stop and contact maintenance.
+Troubleshooting Steps
+Check that your TV and cable box are both plugged in and turned on.
+Ensure the TV is set to the correct input/source (such as HDMI or AV) for the cable box.
+Confirm that the cable connecting the cable box to the TV is securely attached at both ends.
+Look for any loose or disconnected coaxial cables going into the cable box.
+Try turning the cable box off, waiting 10 seconds, and turning it back on.

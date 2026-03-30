@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+
+    <!-- <parameter name="planid" value="1242565"/>
+     <parameter name="suiteid" value="1994212"/>-->
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+    <!---976370->977180,976321->976371,977235->976240-->
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1021550"/>
+                    <include name="SR_1021552"/>
+                    <include name="SR_1021553"/>
+                    <include name="SR_1021561"/>
+                    <include name="SR_1021564"/>
+                    <include name="SR_1021562"/>
+                    <include name="SR_1021563"/>
+                    <include name="SR_1063856"/>
+                    <include name="SR_1063860"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <include name="Ins_791898"/>
+                    <include name="Ins_791950"/>
+                    <include name="Ins_791954"/>
+                    <include name="Ins_1446725"/>
+                    <include name="Ins_806117"/>
+                    <include name="Ins_831137"/>
+                    <include name="Ins_810926"/>
+                    <include name="Ins_1102988"/>
+                    <include name="Ins_1446728"/>
+                    <include name="Ins_1063439"/>
+                    <include name="Ins_1063464"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_884948"/>
+                    <include name="Asset_884931"/>
+                    <include name="Asset_884952"/>
+                    <include name="Asset_884655"/>
+                    <include name="Asset_884672"/>
+                    <include name="Asset_892697"/>
+                    <include name="Asset_893207"/>
+                    <include name="Asset_887264"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InventoryTests">
+                <methods>
+                    <include name="Inv_896720"/>
+                    <include name="Inv_896722"/>
+                    <include name="Inv_898727"/>
+                    <include name="Inv_898728"/>
+                    <include name="Inv_901263"/>
+                    <include name="Inv_904318"/>
+                    <include name="Inv_904335"/>
+                    <include name="Inv_907339"/>
+                    <include name="Inv_907344"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.TurnBoardTests">
+                <methods>
+                    <include name="TB_972869"/>
+                    <include name="TB_972871"/>
+                    <include name="TB_972872"/>
+                    <include name="TB_972850"/>
+                    <include name="TB_972851"/>
+                    <include name="TB_972853"/>
+                    <include name="TB_972847"/>
+                    <include name="TB_1033503"/>
+                    <include name="TB_1033490"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_843319"/>
+                    <include name="MRB_1445507"/>
+                    <include name="MRB_848646"/>
+                    <include name="MRB_1445510"/>
+                    <include name="MRB_1445511"/>
+                    <include name="MRB_1446689"/>
+                    <include name="MRB_1445677"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ConsumptionLogTests">
+                <methods>
+                    <include name="CL_976371"/>
+                    <include name="CL_977180"/>
+                    <include name="CL_977240"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DashBoardTests">
+                <methods>
+                    <include name="DB_994279"/>
+                    <include name="DB_994280"/>
+                    <include name="DB_994281"/>
+                    <include name="DB_994282"/>
+                    <include name="DB_994283"/>
+                    <include name="DB_994284"/>
+                    <include name="DB_994286"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ChargeApprovalsTests">
+                <methods>
+                    <include name="CA_1527947"/>
+                    <include name="CA_916713"/>
+                    <include name="CA_916850"/>
+                    <include name="CA_917035"/>
+                    <include name="CA_917869"/>
+                    <include name="CA_923656"/>
+                    <include name="CA_1527978"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1672525"/>
+                    <include name="DD_1711951"/>
+                    <include name="DD_1711952"/>
+                    <include name="DD_1711953"/>
+                    <include name="DD_1714956"/>
+                    <include name="DD_1714987"/>
+                    <include name="DD_1741790"/>
+                    <include name="DD_1725923"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+     <parameter name="planid" value="${planid}"/>
+     <parameter name="suiteid" value="${suiteid}"/>
+
+    <!--<parameter name="planid" value="1242565"/>
+    <parameter name="suiteid" value="2016122"/>-->
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_1733144"/>
+                    <include name="MRB_1733145"/>
+                    <include name="MRB_1733146"/>
+                    <include name="MRB_877530"/>
+                    <include name="MRB_1063493"/>
+                    <include name="MRB_1063482"/>
+                    <include name="MRB_1063526"/>
+                    <include name="MRB_1643720"/>
+                    <include name="MRB_1063592"/>
+                    <include name="MRB_1832305"/>
+                    <include name="MRB_1832306"/>
+                    <include name="MRB_1832307"/>
+                    <include name="MRB_1832310"/>
+                    <include name="MRB_1063502"/>
+                    <include name="MRB_1063590"/>
+                    <include name="MRB_1517557"/>
+                    <include name="MRB_1517558"/>
+                    <include name="MRB_1517534"/>
+                    <include name="MRB_1517535"/>
+                    <include name="MRB_1517532"/>
+                    <include name="MRB_1517533"/>
+                    <include name="MRB_1063591"/>
+                    <include name="MRB_1341368"/>
+                    <include name="MRB_1604075"/>
+                    <include name="MRB_1604076"/>
+                    <include name="MRB_1604077"/>
+                    <include name="MRB_1606877"/>
+                    <include name="MRB_1063522"/>
+                    <include name="MRB_1063523"/>
+                    <include name="MRB_1642662"/>
+                    <include name="MRB_1063447"/>
+                    <include name="MRB_1063443"/>
+                    <include name="MRB_1063585"/>
+                    <include name="MRB_1063598"/>
+                    <include name="MRB_1063582"/>
+                    <include name="MRB_1063544"/>
+                    <include name="MRB_1063504"/>
+                    <include name="MRB_1063505"/>
+                    <include name="MRB_1063507"/>
+                    <include name="MRB_1063500"/>
+                    <include name="MRB_1063510"/>
+                    <include name="MRB_1063556"/>
+                    <include name="MRB_1063559"/>
+                    <include name="MRB_1373115"/>
+                    <include name="MRB_1373118"/>
+                    <include name="MRB_1341389"/>
+                    <include name="MRB_1341391"/>
+                    <include name="MRB_1608234"/>
+                    <include name="MRB_1608235"/>
+                    <include name="MRB_1608236"/>
+                    <include name="MRB_1636180"/>
+                    <include name="MRB_1589050"/>
+                    <include name="MRB_1063542"/>
+                    <include name="MRB_1063521"/>
+                    <include name="MRB_1063593"/>
+                    <include name="MRB_1063594"/>
+                    <include name="MRB_1063519"/>
+                    <include name="MRB_1790474"/>
+                    <include name="MRB_1747995"/>
+                    <include name="MRB_1063600"/>
+                    <include name="MRB_1063565"/>
+                    <include name="MRB_1063545"/>
+                    <include name="MRB_1861685"/>
+                    <include name="MRB_1861686"/>
+                    <include name="MRB_1861687"/>
+                    <include name="MRB_1034587"/>
+                    <include name="MRB_1034602"/>
+                    <include name="MRB_1034660"/>
+                    <include name="MRB_2148804"/>
+                    <include name="MRB_2154814"/>
+                    <include name="MRB_2255123"/>
+                    <include name="MRB_2255057"/>
+                    <include name="MRB_2248078"/>
+                    <include name="MRB_2445495"/>
+                    <include name="MRB_2149514"/>
+                    <include name="MRB_2147600"/>
+                    <include name="MRB_2147601"/>
+                    <include name="MRB_2147610"/>
+                    <include name="MRB_2268457"/>
+                    <include name="MRB_1359493"/>
+                    <include name="MRB_1063486"/>
+                    <include name="Excel1730590"/>
+                    <include name="MRB_2445493"/>
+                    <include name="MRB_2149388"/>
+                    <include name="MRB_2147609"/>
+                </methods>
+            </class>
+
+         </classes>
+     </test>
+ </suite>

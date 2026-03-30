@@ -1,0 +1,1071 @@
+
+Contents
+Epic name:  Facilities (Mobile)	2
+Stakeholders and approvers	2
+Introduction	2
+Glossary	3
+Document versions	3
+1	Feature – Due Diligence - Mobile	3
+1.1 User story – Access Due Diligence Module (High Priority for Mobile Facilities Team)	4
+1.2 User story – Active (High priority for Mobile Facilities)	8
+1.3 User story – Inspection List (High Priority for Mobile Facilities Team)	11
+1.4 User story – Inspection Detail Page (High Priority for Mobile Facilities Team)	14
+1.5 User story – Perform Unit Inspection (High Priority for Mobile Facilities Team)	18
+1.6 User story – Perform Common Area Inspection (High Priority for Mobile Facilities Team)	27
+1.7 User story – New Inspection Event (High Priority for Mobile Facilities Team)	30
+1.8 User story – Completed/Canceled (Stretch Goal)	35
+1.9 User story – New Prospective Site (Low priority for Mobile Facilities)	36
+1.10 User story – Assign Work Group / Technicians (Low priority for Mobile Facilities)	39
+1.11 User story – Prospective Site Detail Page (Low priority for Mobile Facilities)	40
+1.13 User story – Cancel Due Diligence Inspection for the site (Low priority for Mobile Facilities)	43
+1.14 User story – Re-Open Due Diligence Inspection for the site (Low Priority for Mobile Facilities Team)	45
+1.15 User story – Dashboard Tab (Not in-scope for Mobile Facilities)	46
+
+
+Epic name:  Facilities (Mobile)
+Epic ID - Related to IDs -  Launch project code - 
+Stakeholders and approvers 
+Technical product owner
+Karandeep Purewal  karandeep.purewal@RealPage.com 
+Executive business owner/ sponsor
+
+Technical leads 
+
+Business Analyst
+Faraz Meghani
+Faraz.meghani@RealPage.com 
+Product Management / wireframing (pre UX/UI)
+
+
+Introduction
+Facilities would like to provide PMCs the ability to perform due diligence inspections against properties the PMCs are interested in purchasing. The site will not exist in OneSite and therefore the solution that will be implemented by Facilities should allow the PMC to do inspections against all units and common areas at the prospective site. Additionally, the solution should allow the ability to setup site level attributes such as Property Name, # of Units, and Common Areas along with sub-attributes of these (inclusive of Bedrooms, Bathrooms, Kitchen, Living, Dining, Amenity Center, Pool, etc). Technician should have the ability to then add location-unit # on the fly, which would drive the selection of the checklist that would be used. Due Diligence Report would basically include the findings from these inspections and present the data from site level to unit/common area level. If the PMC decides to move forward with the purchase, upon the site being provisioned in OneSite, the failed inspections should be converted to service requests so that those items can be repaired.
+
+The initial phase (MVP) will go in with the assumption that the PMC is already using Facilities (OneSite) for their other sites. The site that the PMC is potentially going to purchase will need to be provisioned for Facilities in order for the failed inspections to convert to Service Requests.
+
+In MVP;
+	•	Due Diligence module setup (mockups, data flow, user requirements, settings, process flow)
+
+
+In future version.
+	•	Q4 – Due Diligence Report
+	•	Future – Audit Summary Report
+Glossary 
+
+	•	Backend/ Data considerations
+Developers should review these notes listed in each story carefully to identify backend integrations, build business rules, services and fetching, storing or transmitting data in order to achieve users’ goals.  
+
+Integrations for MVP 
+
+
+
+Integration for future version 
+ 
+
+
+
+
+Document versions 
+Draft 
+Faraz Meghani 
+05/10/2023
+
+
+
+
+
+
+	•	Feature – Due Diligence - Mobile
+
+Feature ID 
+
+Parent IDs
+NA
+Related to IDs
+NA
+Date
+
+ 
+ 
+Introduction
+This feature outlines the module setup for Due Diligence with Mobile Facilities application. This module setup and the functionality that will be built is pre-requisite for Due Diligence Reporting, which will be implemented via requirements documented in a different BRD by Desktop Facilities team. The high priority for Mobile Facilities team is to build the functionality in mobile facilities application where technicians using mobile devices can perform due diligence inspections assigned to them. 
+
+In order to have a sellable mobile due diligence product by the end of Q4, User stories that focus on a technician being able to perform/complete an inspection event are tagged as high priority and are listed at the top in this BRD.
+
+User Stories that focus on setting up the prospective site and tasks that would be performed by PMC representative in the back office (such as Completing, Cancelling, Re-opening a Due Diligence or creating a Due Diligence site) will be low priority for Mobile Facilities team and are found towards the bottom in this BRD.
+
+
+
+Pre-Conditions
+User has access to Mobile Facilities application.
+Product requirements 
+ 
+	•	 Language
+English
+	•	Performance/ Speed
+NA
+	•	Requires working with other RealPage teams?
+
+	•	Browser/OS support
+
+ 
+ 
+Design requirements 
+
+Approved by (Executive/ Business approver)
+
+Business Analyst 
+Faraz Meghani 
+Approval date 
+
+
+
+1.1 User story – Access Due Diligence Module (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC User
+I need to 
+Be able to have access to Mobile Facilities application
+So that 
+I can access Due Diligence module
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I’m logged into the Facilities Mobile application
+Then
+	•	I land on the main screen of the Mobile Facilities application
+	•	I see the ‘More’ button across the bottom menu bar option and click on More
+	•	I can click on the ‘Due Diligence’ module and be able to see/access from two options
+	•	Active view of sites where Due Diligence inspections has started or about to start (In Progress)
+	•	Completed view of sites where Due Diligence inspection have completed
+Visuals 
+
+
+
+
+
+
+
+
+
+
+Mobile Dev Team to provide options for Due Diligence symbol to use
+
+
+Backend/Data considerations (Developer notes)
+	•	Currently, a user that does not have access to any site sees ‘Access Denied’ when attempting to log into RPF. For the purpose of Due Diligence, this use case will need to be changed to where a user can still log into RPF and see Due Diligence module without having access to any site. This use case can be postponed to a future release and not be part of MVP. So basically, the user will continue to see ‘Access Denied’ when they don’t have access to any site in RPF.
+	•	Per mobile Dev, there will be an API changed related to this story to support Due Diligence user rights.
+	•	In Android, we don’t show the menu options at the bottom instead they appear across the left navigation pane. When a list view is displayed (or the user is somewhere within a module), the left navigation pane is hidden but user can bring it up.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.2 User story – Active (High priority for Mobile Facilities)
+High Priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to see the Active option within the Due Diligence module
+So that 
+I can see the list of prospective sites where due diligence inspection is in progress
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I access the Due Diligence module
+Then
+	•	I land on the ‘Active’ option page (this will be the default)
+	•	I see a list view of prospective sites on Active page
+	•	Default Sort by Create Date (Current to oldest)
+	•	I see the following data for each prospective site
+	•	Created Date - Date when this site was created in Facilities
+	•	Number – Assigned To – system generated unique number for the prospective site and technician name the due diligence is assigned to.
+	•	Prospective Site Name – This is the name of the prospective site
+	•	Status – current status of the Due Diligence inspection (New, In Progress)
+	•	When prospective site is newly created without any inspection events, the status will be ‘New’
+	•	Upon entering the first inspection event, the status will update to ‘In Progress’
+	•	I can see a quick search option to search by Status, Assigned To, and Property Name.
+Visuals 
+Active Tab (Completed tab will look similar to this except it will show Due Diligence for sites that have been completed or canceled with Completed Date instead of Created Date). Also note that the menu selection in the screenshot below has ‘Inspections’ selected, however the user will be on Due Diligence module under ‘More’ menu option.
+
+
+Backend/Data considerations (Developer notes)
+	•	When the user lands on the Active or Completed tab, the filter options previously in place will not be retained. The Active and Completed tab will always default to the default sort (Active – Sort on Created Date (Newest to oldest) and Completed – Sort on Completed Date (Newest to oldest))
+	•	Load options
+	•	Since user has to be online to use DD, we need to show an error message when they are offline and attempt to access DD module.
+	•	For any list view screens (for Due Diligence or Inspection events), if there are no records to display, the system should state “No Items”
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+
+1.3 User story – Inspection List (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to view the Inspection List page for a prospective site
+So that 
+I can see the inspection events, create a new inspection event, or perform inspection on a previously saved inspection event
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on a prospective site (from Due Diligence List screen)
+Then
+	•	I get presented with an Inspection List page that will include the following
+	•	Inspection Number
+	•	Location (Bldg/Unit Number or Common Area Description) – displayed as [Bldg Number] – [Unit Number]
+	•	Created Date
+	•	Inspection Event Status (“Saved”, “Completed”, “Incomplete)
+	•	When viewing the inspection list for a completed due diligence, the inspections that were incomplete will show as ‘Incomplete’ status on the inspection list page.
+	•	Assigned To (this is the technician that is assigned to the Due Diligence for the site)
+	•	Checklist Name (defaulted to read “Unit Inspection” or “Common Area Inspection”)
+	•	I can do a quick filter search by 
+	•	Unit Number
+	•	Common Area
+	•	Inspection Number
+	•	Status
+	•	I can click on New Inspection button “+” to create a new inspection event and then get presented with a screen to create the new inspection event (explained in a different User story).
+	•	I can cancel out of the inspection if I don’t want to create it at that time, which will void the entire inspection event for that location.
+	•	Void will not be a status for Inspections. When the user cancels out of the inspection checklist page without saving/completing it, the inspection will be deleted/not seen in the inspection list.
+
+Visuals 
+
+
+Note: The menu selection in the screenshot above has ‘Inspections’ selected, however the user will be on Due Diligence module under ‘More’ menu option.
+Backend/Data considerations (Developer notes)
+	•	One inspection event can be created against the one location. User will be given the option to re-open the inspection event should there be any adjustments to the checklist selections made previously.
+	•	Resident signature, time worked, and % completion are not part of Due Diligence inspection events.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.4 User story – Inspection Detail Page (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to view the Inspection Detail page
+So that 
+I can see the details behind an inspection event.
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Inspection Number or Checklist Name from Inspection List
+Then
+	•	I get presented with the Inspection Detail page associated with the Inspection number from Inspection List.
+	•	I see the Inspection Number across the top.
+	•	I see the date this inspection was created (if in Progress) or Completed (if completed)
+	•	I see the checklist name (either Unit Inspection or Common Area (inside/outside) inspection
+	•	I see the status of the Inspection
+	•	I see the count of photos uploaded to this inspection
+	•	If the Inspection event has already been completed, I’m able to view the selections made and click on the re-open inspection button (as needed), which will re-open the inspection and I should be able to update previously made selections on the checklist.
+	•	If the Inspection event was previously saved, I’m able to click on continue inspection to update/add entries for remaining checklist selections and perform either the Save, Complete, or Cancel action.
+	•	If the inspection event is newly created, it will show the status as Saved until the user completes the inspection.
+
+
+Visuals 
+
+
+
+
+
+
+Backend/Data considerations (Developer notes)
+	•	If the Inspection event is canceled, the event will no longer be visible in the system.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.5 User story – Perform Unit Inspection (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team In
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to perform inspection for units at a prospective site
+So that 
+The inspection data can be used to generate Due Diligence report
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Continue Inspection or Re-Open Inspection from Inspection Detail page
+Then
+	•	I get presented with the Inspection Checklist (Standard checklist for Unit – this will be the Seed Data Inspection checklist for Unit – HUD Inspection – Move Out)
+	•	Each location group will show as a sub-header with a count of items completed over total number of items under that location (example 0/3 – means zero items out of a total of 3 items under this location have been completed)
+	•	I can check/uncheck a box for Unit Occupied. Checked = Yes, Unchecked = No. Default will be Unchecked.
+	•	Note: This flag will only appear for Unit Inspections.
+	•	I can click on the ‘right carrot’ for each checklist item under a location group to mark the item with the following options that will come up from the bottom of the screen for me to select
+	•	Good, Needs Repair, Needs Replacement, N/A
+	•	If Needs Repair or Needs Replacement is selected for a checklist item, user will see the label to add Issue and Quantity and be required to enter the following for each
+	•	Add Issue (Required) – scrollable list that should appear from bottom of the screen (this would be the issue list based on SEED data); Other should be an option in the list but then have the user manually type in the Issue.
+	•	Add Issue Comment (Optional) – free-text field entered by the user (when technician does not find an issue from the previous drop-down)
+	•	Add Quantity (Required) – enter in a quantity >=1
+	•	Cost will be calculated based on Unified settings standard categorization and quantity.
+	•	If Good or N/A are selected, user will not see the label for add issue, quantity, and cost. This option should be hidden.
+	•	We will also retain the current functionality of slide right on a checklist item (or location group) to mark the item or location group from one of the selections (Good, Needs Repair, Needs Replacement, N/A).
+	•	If Needs Repair or Needs Replacement is selected against a location group, when the user attempts to end or save the inspection, they will be prompted via pop-up message stating “Cannot End Inspection – All areas and their required items must be completed to submit the inspection.”
+
+Note: To create the SR automatically when the site becomes active, inspector will have to ensure Issue and/or Issue Comment, and if Repair/Replace are selected.
+
+Note: The cost information will be obtained from the PMC’s standard categorization selected in Unified settings. The cost will show the dollar amount it will cost to repair/replace the item.
+
+	•	User can additional location groups by selecting Add Location button, which will then display a scrollable list (single select) for user to select additional location. (“Other” should be an option in the list).
+	•	If an instance of the location already exists as part of our Standard checklist for Unit (i.e. bedroom), another instance of this additional located is added with all related checklist items 
+	•	If an instance of the location does not exist (meaning the user has selected “Other” from the drop-down, user will get presented with a free-form text box to enter in the new location
+	•	Note: For initial MVP, we will not apply this change (adding of a new location) to other inspection events for a given property. 
+	•	Once a new location is added, it should be available for user to select from when they click on Add Location.
+	•	User can also add an additional checklist item to one of the existing locations on the checklist page (i.e. Bedroom > Vaulted Ceiling) by selecting Add Item button which would display a scrollable list (single select)
+	•	Once the user adds a new item under an existing location, they cannot delete the item, however they can mark it N/A if it is not needed.
+	•	Once the user adds a new item (either under an existing location or new location), then when the location is duplicated on the checklist, it should add the new item under that location as well.
+	•	User will be able to upload photos against each checklist item in mobile Due Diligence module.
+	•	User can click on End Inspection to complete the inspection event for that unit OR click on Save to save the entries made OR click on Cancel to cancel out the inspection event.
+	•	If user cancels out of an incomplete inspection, the inspection event will no longer show up in the Inspection list.
+	•	If user cancel out of a saved or completed inspection, the changes made to it will not be saved.
+
+
+Visuals 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Backend/Data considerations (Developer notes)
+	•	Cost should be associated with service items in the categorization entered in settings. The PMC-level service categorization will be added to unified settings where cost per item will be entered.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.6 User story – Perform Common Area Inspection (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to perform inspection for common areas at a prospective site
+So that 
+The inspection data can be used to generate Due Diligence report
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Inspection Number or Checklist Name hyperlink from Inspection List
+Then
+	•	I get presented with the Inspection Checklist (Standard checklist for Common Area)
+	•	Each location group will show as a sub-header with a count of items completed over total number of items under that location (example 0/3 – means zero items out of a total of 3 items under this location have been completed)
+	•	I can check/uncheck a box for Unit Occupied. Checked = Yes, Unchecked = No. Default will be Unchecked.
+	•	Note: This flag will only appear for Unit Inspections.
+	•	I can click on the ‘right carrot’ for each checklist item under a location group to mark the item with the following options that will come up from the bottom of the screen for me to select
+	•	Good, Needs Repair, Needs Replacement, N/A
+	•	If Needs Repair or Needs Replacement is selected for a checklist item, user will see the label to add Issue and Quantity and be required to enter the following for each
+	•	Add Issue (Required) – scrollable list that should appear from bottom of the screen (this would be the issue list based on SEED data); Other should be an option in the list but then have the user manually type in the Issue.
+	•	Add Issue Comment (Optional) – free-text field entered by the user (when technician does not find an issue from the previous drop-down)
+	•	Add Quantity (Required) – enter in a quantity >=1
+	•	Cost will be calculated based on Unified settings standard categorization and quantity.
+	•	If Good or N/A are selected, user will not see the label for add issue, quantity, and cost. This option should be hidden.
+	•	We will also retain the current functionality of slide right on a checklist item (or location group) to mark the item or location group from one of the selections (Good, Needs Repair, Needs Replacement, N/A).
+	•	If Needs Repair or Needs Replacement is selected against a location group, when the user attempts to end or save the inspection, they will be prompted via pop-up message stating “Cannot End Inspection – All areas and their required items must be completed to submit the inspection.”
+
+Note: To create the SR automatically when the site becomes active, inspector will have to ensure Issue and/or Issue Comment, and if Repair/Replace are selected.
+
+Note: The cost information will be obtained from the PMC’s standard categorization selected in Unified settings. The cost will show the dollar amount it will cost to repair/replace the item.
+
+	•	User can additional location groups by selecting Add Location button, which will then display a scrollable list (single select) for user to select additional location. (“Other” should be an option in the list).
+	•	If an instance of the location already exists as part of our Standard checklist for Unit (i.e. bedroom), another instance of this additional located is added with all related checklist items 
+	•	If an instance of the location does not exist (meaning the user has selected “Other” from the drop-down, user will get presented with a free-form text box to enter in the new location
+	•	Note: For initial MVP, we will not apply this change (adding of a new location) to other inspection events for a given property. 
+	•	Once a new location is added, it should be available for user to select from when they click on Add Location.
+	•	User can also add an additional checklist item to one of the existing locations on the checklist page (i.e. Bedroom > Vaulted Ceiling) by selecting Add Item button which would display a scrollable list (single select)
+	•	Once the user adds a new item under an existing location, they cannot delete the item, however they can mark it N/A if it is not needed.
+	•	Once the user adds a new item (either under an existing location or new location), then when the location is duplicated on the checklist, it should add the new item under that location as well.
+	•	User will be able to upload photos against each checklist item in mobile Due Diligence module.
+	•	User can click on End Inspection to complete the inspection event for that unit OR click on Save to save the entries made OR click on Cancel to cancel out the inspection event.
+	•	If user cancels out of an incomplete inspection, the inspection event will no longer show up in the Inspection list.
+	•	If user cancel out of a saved or completed inspection, the changes made to it will not be saved.
+
+
+Visuals 
+See visuals in User Story for Perform Unit Inspection
+Backend/Data considerations (Developer notes)
+	•	Cost should be associated with service items in the categorization entered in settings. The PMC-level service categorization will be added to unified settings where cost per item will be entered.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.7 User story – New Inspection Event (High Priority for Mobile Facilities Team)
+High Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to create a new inspection event on the fly
+So that 
+I can perform a due diligence inspection against a location at the site
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on New Inspection ‘+’ from Inspection List page
+Then
+	•	I get presented with a screen to enter the following information
+	•	Inspection Type (right carrot symbol to bring up a selection list – Unit Inspection, Common Area Inspection). Default will display ‘Select an option’
+	•	If Inspection Type is Common Area, I will be asked to select Common Area Type from another right carrot symbol to bring up a selection list – Inside or Outside.
+	•	If Common Area Inspection, I can select the right carrot to bring up a screen to enter in Common Area description.
+	•	If Unit Inspection, I can select Location right carrot to bring up screen to enter in Building and Location.
+	•	I can click on Create Inspection, which will then take me to the Inspection checklist page.
+	•	I can click on Cancel, which will cancel the action of creating a new inspection event.
+Visuals 
+
+
+
+Create New Inspection for Unit
+
+
+Create New Inspection for Common Area
+
+
+Backend/Data considerations (Developer notes)
+	•	One inspection event can be created against the one location. User will be given the option to re-open the inspection event should there be any adjustments to the checklist selections made previously.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+Stretch Goal for Mobile Due Diligence – Q4 2023
+1.8 User story – Completed/Canceled (Stretch Goal)
+Stretch goal
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to see the Completed tab within the Due Diligence module
+So that 
+I can see the list of prospective sites where due diligence inspection is Completed or Canceled
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I access the Due Diligence module and click on Completed option
+Then
+	•	I land on the ‘Completed’ option page
+	•	I see a list view of prospective sites on Completed page
+	•	Default Sort by Completed Date (Current to oldest)
+	•	I see the following data for each prospective site
+	•	Completed/Canceled Date - Date when this site was Completed/Canceled in Facilities
+	•	Number – Assigned To – system generated unique number for the prospective site and technician name the due diligence is assigned to.
+	•	Prospective Site Name – This is the name of the prospective site
+	•	Status – current status of the Due Diligence inspection (Completed, Canceled)
+	•	I can see a quick search option to search by Status, Assigned To, and Property Name.
+Visuals 
+See screen mockup in previous story for ‘Active’
+Backend/Data considerations (Developer notes)
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+Low Priority User Stories for Mobile Due Diligence
+1.9 User story – New Prospective Site (Low priority for Mobile Facilities)
+Low priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to create/enter information on a new prospective site
+So that 
+I can perform Due Diligence inspections against the site’s units/common areas
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on New Site button from Property List/Completed tab within Due Diligence module
+Then
+	•	I get presented with an aside to fill out the following information based on Country drop-down (United States, Canada, Other)
+
+Country – United States
+	•	Country – drop-down selection
+	•	Site Name (String, 70 characters) – Required – User entry
+	•	Address 1 – User entry
+	•	Address 2 – User entry
+	•	Address 3 – User entry
+	•	City – User entry
+	•	State – drop-down list
+	•	Zip Code – User entry (validation of 5 digit Zip Code)
+	•	# of Units (Numeric value >= 1) – needs to be adjustable as needed
+	•	# of Common Areas (Numeric value >= 1)
+	•	Standard Categorization – list of sites from which user can select one site to use as the standard categorization for this prospective site (business models should be included in the list, default selection to business model but allow user to change it)
+	•	Copy over the standard categorization to other sites the PMC may create (This is a stretch goal)
+
+Country – Canada
+	•	Country – drop-down selection
+	•	Site Name (String, 70 characters) – Required – User entry
+	•	Address 1 – User entry
+	•	Address 2 – User entry
+	•	Address 3 – User entry
+	•	City/Town – User entry
+	•	State/Province – drop-down list
+	•	Postal Code – User entry
+	•	# of Units (Numeric value >= 1) – needs to be adjustable as needed
+	•	# of Common Areas (Numeric value >= 1)
+
+
+
+Country – Other
+	•	Country – drop-down selection
+	•	Site Name (String, 70 characters) – Required – User entry
+	•	Address 1 – User entry
+	•	Address 2 – User entry
+	•	Address 3 – User entry
+	•	Address 4 – User entry
+	•	Country – User entry
+	•	# of Units (Numeric value >= 1) – needs to be adjustable as needed
+	•	# of Common Areas (Numeric value >= 1)
+
+	•	I can click on drop-down for work group and technician (list filtered based on Work Group selected) to assign this site’s inspection.
+	•	Note: On this screen, the user is selecting the work group and technician from the screen itself. References to ‘Assign To’ or ‘Re-Assign To’ in other stories from 3-dotted menu options will bring up an aside as explained in User Story 1.6.
+	•	I can click on Submit to create the new prospective site.
+	•	I can click on Submit and Add another to create and add another site, which will bring up a blank New Site screen.
+	•	I can click on Cancel to go back to the list tab and not create the prospective site.
+Visuals 
+
+Backend/Data considerations (Developer notes)
+	•	We would only have one inspection per unit/common area.
+	•	We should not exclude this from EU codebase.
+	•	EU version of the mobile app is not in scope for initial MVP (Q4 2023 release)
+	•	We will not support international addresses at this time.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+
+
+
+
+1.10 User story – Assign Work Group / Technicians (Low priority for Mobile Facilities)
+Low priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+I need to be able to add Work Groups and Technicians
+So that 
+I can assign out the Due Diligence inspections
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Add Work Group / Technician button from prospective site detail page / Active Tab
+Then
+	•	I get presented with an aside to fill out following information (Drop-down should show a list based on due diligence right – explained in User Story 1.1)
+	•	Work Group (drop-down, single select, unique list pulled from all active sites linked to the PMC)
+	•	Technician (drop-down, single select, unique list based on Work Group selected along with site associated; Example: “Technician A – Property A”)
+Visuals 
+
+Backend/Data considerations (Developer notes)
+	•	Will it be beneficial to know which property a technician is related to during selection from drop-down? This will help with duplicate technician names across sites – Yes, it will be beneficial to show what site the technician is related to so we need to show that in the drop-down.
+	•	Should the work-group list only show unique names across sites? - Yes
+	•	Should we allow adding a new work-group? If so, how is this beneficial? – No, we will only show them a list of their existing work groups across their active sites.
+	•	Technicians can exist that are not mapped to a OneSite login. Only those mapped to logins could use the mobile app to perform the inspections. Should the technician list be limited to mapped users? – Yes, we should have it limited to mapped users (same restrictions we currently have today in RPF).
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+
+1.11 User story – Prospective Site Detail Page (Low priority for Mobile Facilities)
+Low priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to access the details of an In Progress or Completed site
+So that 
+I can see the details and perform actions as needed
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on the Number hyperlink or select View Details from 3-dotted menu on List tab
+Then
+	•	An aside opens displaying the following information
+	•	Header will display
+	•	Due Diligence > Site Detail
+	•	Site system generated number (same as what appears on the List tab)
+	•	Under Site Information section
+	•	Site Name
+	•	Address (Street Address, City, State, Zip)
+	•	Under Site Attributes
+	•	# of Units
+	•	# of Common Areas
+	•	3-dotted menu option at the top right showing the following options
+	•	Edit – this action will allow the user to edit the prospective site
+	•	Assign To/Re-Assign To – this action will allow the user to assign (or re-assign if the due diligence inspection is already assigned) to a Work Group/Technician (explained in a different story)
+	•	Complete Due Diligence Inspection (will display only if the due diligence status is In Progress) – this action will place the prospective site’s due diligence status to Complete and any open inspections will be considered skip (explained in a different story)
+	•	Cancel Due Diligence Inspection (will display only if the due diligence status in In Progress) – this action will cancel the prospective site’s due diligence status and any open inspections will be considered skip (explained in a different story)
+	•	Re-open Due Diligence Inspection (will display only if due diligence status in Complete) – this action will place the prospective site’s due diligence status to back In Progress and all inspections will revert back to their last known status upon Complete (explained in a different story)
+	•	Perform Inspections – this action will take the user to the inspection list screen.
+Visuals 
+
+Backend/Data considerations (Developer notes)
+
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.12 User story – Complete Due Diligence Inspection for the site (Low priority for Mobile Facilities)
+Low priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to complete a prospective site’s due diligence inspection
+So that 
+I can push the site inspection data to generate Due Diligence reporting (future phase)
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Complete Due Diligence Inspection from Property List tab 3-dotted menu or from Site Detail 3-dotted menu
+Then
+	•	I get a pop-up with a message stating
+	•	You are about to complete the due diligence inspections for <Property Name>. Any open inspections will be marked as completed. Do you wish to continue?
+	•	I can click on Complete to complete the due diligence inspection
+	•	I can click on Close to cancel out of the action.
+Visuals 
+
+Backend/Data considerations (Developer notes)
+	•	The message above is basically for the user. However, if there are inspection events that were actually completed at the time of completing the due diligence for the site, those would remain completed in the event due diligence is re-opened for the site again. Those in progress would be placed back in progress when due diligence is re-opened.
+	•	In-Progress inspection events at the time of Due Diligence Complete would be placed in “Incomplete” status on the backend and placed back to In Progress if the Due Diligence is re-opened.
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.13 User story – Cancel Due Diligence Inspection for the site (Low priority for Mobile Facilities)
+Low priority for Mobile Facilities
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to Cancel a prospective site’s due diligence inspection
+So that 
+I can cancel prospective site’s Due Diligence inspections
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Cancel Due Diligence Inspection from Property List tab 3-dotted menu or from Detail 3-dotted menu
+Then
+	•	I get a pop-up with a message stating
+	•	You are about to cancel the due diligence inspections for <Property Name>. Any open inspections will be canceled. Do you wish to continue?”
+	•	I can click on Cancel to cancel the due diligence inspection
+	•	I can click on Close to cancel out of the action.
+	•	Once canceled, the site status will update to ‘Cancel’ and appear on the Completed tab.
+Visuals 
+
+Backend/Data considerations (Developer notes)
+
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+1.14 User story – Re-Open Due Diligence Inspection for the site (Low Priority for Mobile Facilities Team)
+Low Priority for Mobile Facilities Team
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to re-open a prospective site’s due diligence inspection
+So that 
+I can continue working on inspections for a prospective site
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I click on Re-Open Due Diligence Inspection from List tab 3-dotted menu or from Detail 3-dotted menu
+Then
+	•	I get a pop-up with a message stating
+	•	You are about to Re-open the due diligence inspections for <Property Name>. Inspections will be placed back in its previous status. Do you wish to continue?
+	•	I can click on Re-open to re-open the due diligence inspection
+	•	Incomplete would go back to In Progress.
+	•	Canceled would go back to Canceled status.
+	•	Completed would go back to Completed Status.
+	•	I can click on Close to cancel out of the action.
+Visuals 
+
+Backend/Data considerations (Developer notes)
+
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+
+
+
+Not in-scope for Mobile Due Diligence
+1.15 User story – Dashboard Tab (Not in-scope for Mobile Facilities)
+Not in-scope for Mobile Facilities (Dashboards is not currently a functionality offered in Mobile Facilities).
+Story ID 
+
+Parent IDs
+
+Related to IDs
+NA
+Date
+
+ 
+ 
+As a
+PMC user
+I need to 
+Be able to see the Dashboard tab within the Due Diligence module
+So that 
+I can see KPIs related to Due Diligence
+ Acceptance criteria 
+
+Given that 
+I’m a PMC user
+When
+I access the Due Diligence module
+Then
+	•	I land on the Dashboard tab and see the following KPIs
+	•	# of Due Diligence projects in progress (count of in progress prospective sites that are being inspected)
+	•	A graph showing a bar for each site depicting # of Units/Common Areas (as a single count) where inspection is completed vs in progress
+	•	A graph showing a bar for each site depicting the total cost (as a single value) of repair/replace (in $)
+Visuals 
+
+Backend/Data considerations (Developer notes)
+
+
+
+Approved by 
+
+Approved date 
+
+Screen Approved by
+
+Screen Approved date
+
+Business Analyst 
+Faraz Meghani 
+
+
+

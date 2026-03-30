@@ -1,0 +1,65 @@
+{
+  "servers": {
+    "mssql": {
+      "command": "/opt/homebrew/bin/toolbox",
+      "args": [
+        "--prebuilt",
+        "mssql",
+        "--stdio"
+      ],
+      "env": {
+        "MSSQL_HOST": "RCAONECLNSQL017",
+        "MSSQL_PORT": "1433",
+        "MSSQL_DATABASE": "P4341841",
+        "MSSQL_USER": "readonly",
+        "MSSQL_PASSWORD": "noright"
+      },
+      "type": "stdio"
+    },
+    "rp-azure-devops": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@architecture/mcp-server-azuredevops@latest",
+        "Realpage-Azure"
+      ],
+      "env": {
+        "npm_config_registry": "https://artifacts.realpage.com/artifactory/api/npm/npm-virtual/",
+        "AZDO_BASE_URL": "https://dev.azure.com",
+        "AZDO_PAT": "PAT Key Cloud"
+      },
+      "type": "stdio"
+    },
+    "rp-azure-devops-onprem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@architecture/mcp-server-azuredevops@latest",
+        "Realpage"
+      ],
+      "env": {
+        "npm_config_registry": "https://artifacts.realpage.com/artifactory/api/npm/npm-virtual/",
+        "AZDO_BASE_URL": "https://tfs.realpage.com/tfs",
+        "AZDO_PAT": "PAT Key OnPrem"
+      },
+      "type": "stdio"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {},
+      "type": "stdio"
+    },
+    "mcp-mermaid": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-mermaid"
+      ],
+      "type": "stdio"
+    }
+  }
+}

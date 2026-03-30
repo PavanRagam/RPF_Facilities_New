@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+
+        <classes>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1711951"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1711952"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1711953"/>
+                    <include name="DD_1714956"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1672525"/>
+                    <include name="DD_1714987"/>
+                    <include name="DD_1741790"/>
+                    <include name="DD_1725923"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

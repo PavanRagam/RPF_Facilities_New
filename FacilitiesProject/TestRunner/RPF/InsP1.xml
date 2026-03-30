@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <include name="Ins_1063603"/>
+                    <include name="Ins_1063604"/>
+                    <include name="Ins_1063605"/>
+                    <include name="Ins_1063610"/>
+                    <include name="Ins_1063613"/>
+                    <include name="Ins_1063616"/>
+                    <include name="Ins_1063618"/>
+                    <include name="Ins_1063621"/>
+                    <include name="Ins_1063622"/>
+                    <include name="Ins_1063636"/>
+                    <include name="Ins_1063623"/>
+                    <include name="Ins_1063651"/>
+                    <include name="Ins_1063653"/>
+                    <include name="Ins_1063655"/>
+                    <include name="Ins_1063683"/>
+                    <include name="Ins_1063629"/>
+                    <include name="Ins_1063687"/>
+                    <include name="Ins_1063688"/>
+                    <include name="Ins_1063686"/>
+                    <include name="Ins_1341361"/>
+                    <include name="Ins_1063668"/>
+                    <include name="Ins_1063710"/>
+                    <include name="Ins_1341367"/>
+                    <include name="Ins_1063640"/>
+                    <include name="Ins_1063718"/>
+                    <include name="Ins_1063733"/>
+                    <include name="Ins_1063722"/>
+                    <include name="Ins_1063737"/>
+                    <include name="Ins_1063569"/>
+                    <include name="Ins_1063466"/>
+                    <include name="Ins_1063459"/>
+                    <include name="Ins_914448"/>
+                    <include name="Ins_2073120"/>
+                    <include name="Ins_1063652"/>
+                    <include name="Ins_1446730"/>
+                    <include name="Ins_1665599"/>
+                    <include name="Ins_1801753"/>
+                    <include name="Ins_1801756"/>
+                    <include name="Ins_1801765"/>
+                    <include name="Ins_1063753"/>
+                    <include name="Ins_2155656"/>
+                    <include name="Ins_1976994"/>
+                    <include name="Ins_1976995"/>
+                    <include name="Ins_1980012"/>
+                    <include name="Ins_1980020"/>
+                    <include name="Ins_1980022"/>
+                    <include name="Ins_1985565"/>
+                    <include name="Ins_1985567"/>
+                    <include name="Ins_1980025"/>
+                    <include name="Ins_1980026"/>
+                    <include name="Ins_1985571"/>
+                    <include name="Ins_1980024"/>
+                    <include name="Ins_1992735"/>
+                    <include name="Ins_1992736"/>
+                    <include name="Ins_1992737"/>
+                    <include name="Ins_1980017"/>
+                    <include name="Ins_1985570"/>
+                    <include name="Ins_1992738"/>
+                    <include name="Ins_2442217"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

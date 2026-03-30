@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+
+
+
+    <!---976370->977180,976321->976371,977235->976240-->
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+
+        <classes>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                  <methods>
+
+                              <include name="Asset_Prod_887264"/>
+                              <include name="Asset_Prod_884672"/>
+                               <include name="Asset_Prod_893207"/>
+                              <include name="Asset_Prod_892697"/>
+                              <include name="Asset_Prod_884655"/>
+                                <include name="Asset_Prod_2247659"/>
+                                <include name="Asset_Prod_2159638"/>
+                            <include name="Asset_Prod_2310639"/>
+                            <include name="Asset_Prod_2320630"/>
+                          </methods>
+
+
+            </class>
+               <class name="com.rp.facilities.scripts.AssetsTests">
+               <methods>
+                   <include name="Asset_Prod_1763213"/>
+                   <include name="Asset_Prod_1763248"/>
+
+                 </methods>
+             </class>
+        </classes>
+    </test>
+</suite>

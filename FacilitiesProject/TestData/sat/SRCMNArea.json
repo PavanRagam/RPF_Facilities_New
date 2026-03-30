@@ -1,0 +1,21 @@
+{
+  "serviceRequestId": 0,
+  "makeReadyRequestId": 0,
+  "locationTypeCode": "4",
+  "commonAreaId": "U000000001",
+  "createDate": "2023-03-06T23:31:47.706Z",
+  "permissionToEnterCode": "1",
+  "entryNotes": "Pet Warnings:Test Pet, Additional Comments:Test Comment",
+  "serviceIssueId": "S000000001",
+  "issueLocationId": 1,
+  "assignment": {
+    "workGroupId": "U000000006",
+    "technicianId": 12,
+    "assignmentType": "technician"
+  },
+  "workGroupId": "U000000006",
+  "technicianId": 12,
+  "priorityId": "S000000004",
+  "rework": true,
+  "dueDate": "2023-03-07T05:31:47.706Z"
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+    parallel="methods" thread-count="10">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.ConsumptionLogTests">
+                <methods>
+                    <include name="CL_976371"/>
+                    <include name="CL_976367"/>
+                    <include name="CL_977240"/>
+                    <include name="CL_976369"/>
+                    <include name="CL_976267"/>
+                    <include name="CL_976170"/>
+                    <include name="CL_976171"/>
+                    <include name="CL_976266"/>
+                    <include name="CL_1033300"/>
+                    <include name="CL_976371"/>
+                    <include name="CL_977180"/>
+                    <include name="CL_977240"/>
+                    <include name="CL_976278"/>
+                    <include name="CL_976319"/>
+                    <include name="CL_1033298"/>
+                    <include name="CL_1033299"/>
+                    <include name="CL_1033300"/>
+                    <include name="CL_1341367"/>
+                </methods>
+            </class>
+
+
+        </classes>
+    </test>
+</suite>

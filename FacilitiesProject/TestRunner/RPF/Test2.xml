@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_1063482"/>
+                    <include name="MRB_1063493"/>
+                    <include name="MRB_1063496"/>
+                    <include name="MRB_1063499"/>
+                    <include name="MRB_1063500"/>
+                    <include name="MRB_1063505"/>
+                    <include name="MRB_1063507"/>
+                    <include name="MRB_1063510"/>
+                    <include name="MRB_1063516"/>
+                    <include name="MRB_1063521"/>
+                    <include name="MRB_1063522"/>
+                    <include name="MRB_1063523"/>
+                    <include name="MRB_1063526"/>
+                    <include name="MRB_1063542 "/>
+                    <include name="MRB_1063545"/>
+                    <include name="MRB_1063546"/>
+                    <include name="MRB_1063556"/>
+                    <include name="MRB_1063559"/>
+                    <include name="MRB_1063565"/>
+                    <include name="MRB_1063590"/>
+                    <include name="MRB_1063591"/>
+                    <include name="MRB_1063592"/>
+                    <include name="MRB_1063593"/>
+                    <include name="MRB_1063594"/>
+                    <include name="MRB_1063598"/>
+                    <include name="MRB_1063600"/>
+                    <include name="MRB_1832306"/>
+                    <include name="MRB_1832307"/>
+                    <include name="MRB_1832310"/>
+
+                </methods>
+            </class>
+
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+            <methods>
+                <include name="Ins_1577935"/>
+                <include name="Ins_1577936"/>
+                <include name="Ins_1577937"/>
+            </methods>
+            </class>
+
+        </classes>
+    </test>
+</suite>

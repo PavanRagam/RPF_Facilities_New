@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="4">
+
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+           <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                 <methods>
+                     <include name="SR_1063769"/>
+                     <include name="SR_1063778"/>
+                     <include name="SR_1063820"/>
+                     <include name="SR_1063821"/>
+                     <include name="SR_1063822"/>
+                     <include name="SR_1063823"/>
+                     <include name="SR_1063837"/>
+                     <include name="SR_1063833"/>
+                     <include name="SR_1063843"/>
+                     <include name="SR_1063845"/>
+                     <include name="SR_1063847"/>
+                     <include name="SR_1063855"/>
+                     <include name="SR_1063824"/>
+                     <include name="SR_1063835"/>
+                     <include name="SR_1063836"/>
+                     <include name="SR_1063770"/>
+                     <include name="SR_1063773"/>
+                     <include name="SR_954355"/>
+                     <include name="SR_1063826"/>
+                     <include name="SR_954254"/>
+                     <include name="SR_954353"/>
+                     <include name="SR_954375"/>
+                     <include name="SR_954401"/>
+                     <include name="SR_1063828"/>
+                     <include name="SR_1341349"/>
+                     <include name="Excel_1531594"/>
+                     <include name="SR_1890804"/>
+                     <include name="SR_1890811"/>
+                     <include name="SR_1890812"/>
+                     <include name="SR_1890813"/>
+                     <include name="SR_1890815"/>
+                     <include name="SR_1890816"/>
+                     <include name="SR_1890817"/>
+                     <include name="SR_1892271"/>
+                     <include name="SR_2310641"/>
+                     <include name="SR_2310642"/>
+                     <include name="SR_2310653"/>
+                     <include name="SR_2484268"/>
+                     <include name="SR_2685971"/>
+                 </methods>
+             </class>
+
+        </classes>
+     </test>
+ </suite>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+    parallel="methods" thread-count="5">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.InventoryTests">
+                <methods>
+                    <include name="Inv_896720"/>
+                    <include name="Inv_896722"/>
+                    <include name="Inv_898727"/>
+                    <include name="Inv_898728"/>
+                    <include name="Inv_901263"/>
+                    <include name="Inv_904318"/>
+                    <include name="Inv_904335"/>
+                    <include name="Inv_907339"/>
+                    <include name="Inv_907344"/>
+                    <include name="Inv_1063121"/>
+                    <include name="Inv_1063122"/>
+                    <include name="Inv_1063125"/>
+                    <include name="Inv_1063126"/>
+                    <include name="Inv_1063129"/>
+                    <include name="Inv_1063138"/>
+                    <include name="Inv_1063139"/>
+                    <include name="Inv_1063130"/>
+                    <include name="Inv_1063135"/>
+                    <include name="Inv_1063136"/>
+                    <include name="Inv_1063137"/>
+                    <include name="Inv_1063120"/>
+                    <include name="Inv_1351989"/>
+                    <include name="Inv_1063056"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

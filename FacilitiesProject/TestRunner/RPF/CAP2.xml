@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ChargeApprovalsTests">
+                <methods>
+                    <include name="CA_2248083"/>
+                    <include name="CA_914441"/>
+                    <include name="CA_916896"/>
+                    <include name="CA_923694"/>
+                    <include name="CA_1527947"/>
+                    <include name="CA_1527978"/>
+                    <include name="CA_917873"/>
+                    <include name="CA_917876"/>
+                    <include name="CA_1575055"/>
+                    <include name="CA_917862"/>
+                    <include name="CA_917902"/>
+                </methods>
+            </class>
+
+        </classes>
+    </test>
+</suite>

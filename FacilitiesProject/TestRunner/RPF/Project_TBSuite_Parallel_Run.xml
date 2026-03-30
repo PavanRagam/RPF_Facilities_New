@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2">
+    <!--<parallel="methods" thread-count="10">-->
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.TurnBoardTests">
+                <methods>
+                    <include name="TB_972840"/>
+                    <include name="TB_972841"/>
+                    <include name="TB_972842"/>
+                    <include name="TB_972905"/>
+                    <include name="TB_1033706"/>
+                    <include name="TB_1530059"/>
+                    <include name="TB_1530108"/>
+                    <include name="TB_1530104"/>
+                    <include name="TB_1530107"/>
+                    <include name="TB_1535165"/>
+                    <include name="TB_1535150"/>
+                    <include name="TB_973933"/>
+                    <include name="TB_973934"/>
+                    <include name="TB_973935"/>
+                    <include name="TB_1704574"/>
+                    <include name="TB_1704575"/>
+                    <include name="TB_1704572"/>
+
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

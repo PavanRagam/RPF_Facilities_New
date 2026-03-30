@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+
+
+       parallel="methods" thread-count="5">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+  <!--  <parameter name="planid" value="290932"/>
+    <parameter name="suiteid" value="1241910"/>-->
+    <test verbose="1" name="CICDSanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome" />
+        <parameter name="browserversion" value="80" />
+        <parameter name="platform" value="windows" />
+
+
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1021553"/>
+                   <!-- <include name="SR_1063837"/>-->
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+
+                    <include name="SR_1021564"/>
+                    <!-- <include name="SR_1063837"/>-->
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <include name="Ins_791950"/>
+                  <!--  <include name="Ins_810926"/>-->
+                    <include name="Ins_1063618"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_887264"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InventoryTests">
+                <methods>
+                    <include name="Inv_898727"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_1063515"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1711951"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

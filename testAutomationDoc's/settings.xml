@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd" xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <servers>
+    <server>
+      <username>svc_tfsbuild</username>
+      <password>AP4CVnRkYJcFYGWcjVtHtUbfJLqcMv2TRQpNVpeT5rYZGKZyqupscezjs2TVG3Z7Vf8CMorPLmhtcX6tf6jMnF7cjPguP5MziZkjPNRn3Qf9482e1ohhDzvM65f4iuBkHLUTb667TrCdNWt21sJB5Sckd6QfLfaPr4HryfwyWQyXRpZV6dqNyPypRT59pCPPG46bS1jYCj1uuh4r45Zecoi9kceayA4JjnYqkuXF7TFCPmyfSwwhRc5zk1Le8onZ39pvuSjgkxH2JPiX5RFnxYbanKbvsmyg93tAjZFBQpLvvD1FJQkkBG3AQpRQhGGCz3HpAqaRYzYsU8iZYBvHWJDAnUHBYBDQexRGZ79TLfHCtapTwSA9qbST9ungkzir6fveFuEiYJfQpRNqz3dnyPb4NCAzXeCw5VZWHnttviWGJwoWtjvxASHvyVvZJszhtqSP2yx8BagtowvHFM4DD8YSHSg1fLUDkUQZ1o6NKp2yu1GuXXZ7KEfVUHofhg6UrEt5KtXsNxX5i8VjzoTC54xE7GGPPodH6FDJbTRJMSkTCc5QLpdyEYrZhMJ4DpK1FhvN7TafhXeeT1uR32MzJuZiTBVpi7kYpqZL82ZyHnaGGWgUosWY87YsepNcdW2tW3bH3YAqcFvSapCG9wU37eMFCKaufj5SMcu8Xd5LonreUqiX25ySduA1QBa7iuhLhZcQfeuLaPWNGYEhArAHKaTHVHAPGztpwFuGz8pEHRQNHmg8BHhdjR8HTeMve6jVkkoVvDtAcLjdYahHY4ubyZx7MfKjpzKnKYa6HWhqdNfse7xdULHTQQaPYJqoz4ZSYAKER46UiHcsy3tigKQ1BGEb6PHepqiKLmh4qaXvXr5Tsdh36d1WQ2NCS4o3E3s6koJ6JHYzrRM5vpEJsaVSzvw7YS9TAxmQCK68eUuVJBMvrSatMEz5TWyqoHgARhTsqh2KAxAeanQFX8fjxkdRoM8vp9Yz</password>
+      <id>central</id>
+    </server>
+    <server>
+      <username>svc_tfsbuild</username>
+      <password>AP4CVnRkYJcFYGWcjVtHtUbfJLqcMv2TRQpNVpeT5rYZGKZyqupscezjs2TVG3Z7Vf8CMorPLmhtcX6tf6jMnF7cjPguP5MziZkjPNRn3Qf9482e1ohhDzvM65f4iuBkHLUTb667TrCdNWt21sJB5Sckd6QfLfaPr4HryfwyWQyXRpZV6dqNyPypRT59pCPPG46bS1jYCj1uuh4r45Zecoi9kceayA4JjnYqkuXF7TFCPmyfSwwhRc5zk1Le8onZ39pvuSjgkxH2JPiX5RFnxYbanKbvsmyg93tAjZFBQpLvvD1FJQkkBG3AQpRQhGGCz3HpAqaRYzYsU8iZYBvHWJDAnUHBYBDQexRGZ79TLfHCtapTwSA9qbST9ungkzir6fveFuEiYJfQpRNqz3dnyPb4NCAzXeCw5VZWHnttviWGJwoWtjvxASHvyVvZJszhtqSP2yx8BagtowvHFM4DD8YSHSg1fLUDkUQZ1o6NKp2yu1GuXXZ7KEfVUHofhg6UrEt5KtXsNxX5i8VjzoTC54xE7GGPPodH6FDJbTRJMSkTCc5QLpdyEYrZhMJ4DpK1FhvN7TafhXeeT1uR32MzJuZiTBVpi7kYpqZL82ZyHnaGGWgUosWY87YsepNcdW2tW3bH3YAqcFvSapCG9wU37eMFCKaufj5SMcu8Xd5LonreUqiX25ySduA1QBa7iuhLhZcQfeuLaPWNGYEhArAHKaTHVHAPGztpwFuGz8pEHRQNHmg8BHhdjR8HTeMve6jVkkoVvDtAcLjdYahHY4ubyZx7MfKjpzKnKYa6HWhqdNfse7xdULHTQQaPYJqoz4ZSYAKER46UiHcsy3tigKQ1BGEb6PHepqiKLmh4qaXvXr5Tsdh36d1WQ2NCS4o3E3s6koJ6JHYzrRM5vpEJsaVSzvw7YS9TAxmQCK68eUuVJBMvrSatMEz5TWyqoHgARhTsqh2KAxAeanQFX8fjxkdRoM8vp9Yz</password>
+      <id>snapshots</id>
+    </server>
+  </servers>
+  <profiles>
+    <profile>
+      <repositories>
+        <repository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>central</id>
+          <name>maven-virtual</name>
+          <url>https://artifacts.realpage.com/artifactory/maven-virtual</url>
+        </repository>
+        <repository>
+          <snapshots />
+          <id>snapshots</id>
+          <name>maven-virtual</name>
+          <url>https://artifacts.realpage.com/artifactory/maven-virtual</url>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>central</id>
+          <name>maven-virtual</name>
+          <url>https://artifacts.realpage.com/artifactory/maven-virtual</url>
+        </pluginRepository>
+        <pluginRepository>
+          <snapshots />
+          <id>snapshots</id>
+          <name>maven-virtual</name>
+          <url>https://artifacts.realpage.com/artifactory/maven-virtual</url>
+        </pluginRepository>
+      </pluginRepositories>
+      <id>artifactory</id>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>artifactory</activeProfile>
+  </activeProfiles>
+</settings>

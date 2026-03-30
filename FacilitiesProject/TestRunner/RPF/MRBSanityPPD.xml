@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+     <parameter name="planid" value="${planid}"/>
+     <parameter name="suiteid" value="${suiteid}"/>
+
+    <!--<parameter name="planid" value="1242565"/>
+    <parameter name="suiteid" value="2016122"/>-->
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_Prod_848646"/>
+                    <include name="MRB_Prod_1445510"/>
+                </methods>
+            </class>
+
+
+                <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                    <methods>
+                        <include name="MRB_Prod_843319"/>
+                    </methods>
+                </class>
+
+
+        </classes>
+    </test>
+</suite>

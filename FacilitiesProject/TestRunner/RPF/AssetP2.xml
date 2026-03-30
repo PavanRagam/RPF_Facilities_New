@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="2">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <!---976370->977180,976321->976371,977235->976240-->
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+
+        <classes>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_1763221"/>
+                    <include name="Asset_1763222"/>
+                    <include name="Asset_1763255"/>
+                    <include name="Asset_1766130"/>
+                    <include name="Asset_1063357"/>
+                    <include name="Asset_1063352"/>
+                    <include name="Asset_1063323"/>
+                    <include name="Asset_1063409"/>
+                    <include name="Asset_1063412"/>
+                    <include name="Asset_1063421"/>
+                    <include name="Asset_1063426"/>
+                    <include name="Asset_1063440"/>
+                    <include name="Asset_1063413"/>
+                    <include name="Asset_1063391"/>
+                    <include name="Asset_1762516"/>
+                    <include name="Asset_1063325"/>
+                    <include name="Asset_1862622"/>
+                    <include name="Asset_1862621"/>
+                    <include name="Asset_1862620"/>
+                    <include name="Asset_1863301"/>
+                    <include name="Asset_1862623"/>
+                    <include name="Asset_1863309"/>
+                    <include name="Asset_1863298"/>
+                    <include name="Asset_1863304"/>
+                    <include name="Asset_1689852"/>
+                    <include name="Asset_1689868"/>
+                    <include name="Asset_1689869"/>
+                    <include name="Asset_1763257"/>
+                    <include name="EditExpectedUsefulLife"/>
+                    <include name="Asset_1862626"/>
+                    <include name="Asset_1862627"/>
+                    <include name="Asset_1863546"/>
+                    <include name="Asset_1863551"/>
+                    <include name="Asset_1863552"/>
+                    <include name="Asset_1863312"/>
+                    <include name="Asset_1862628"/>
+                    <include name="Asset_1341371"/>
+                    <include name="Asset_1063356"/>
+                    <include name="Asset_2248095"/>
+                    <include name="Asset_1689874"/>
+                </methods>
+            </class>
+              <class name="com.rp.facilities.scripts.ConsumptionLogTests">
+
+                  <methods>
+                      <include name="CL_976278"/>
+                      <include name="CL_976319"/>
+                      <include name="CL_1033298"/>
+                      <include name="CL_1033299"/>
+                      <include name="CL_1033300"/>
+                      <include name="CL_1341373"/>
+
+                  </methods>
+              </class>
+
+              <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                  <methods>
+                      <include name="DD_1714956"/>
+                      <include name="DD_1725684"/>
+                      <include name="DD_1725685"/>
+                      <include name="DD_1725892"/>
+                      <include name="DD_1725893"/>
+                      <include name="DD_1725894"/>
+                      <include name="DD_1751454"/>
+                      <include name="DD_1751456"/>
+                  </methods>
+              </class>
+        </classes>
+    </test>
+</suite>

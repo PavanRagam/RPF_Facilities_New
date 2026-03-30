@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="2">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <!-- <parameter name="planid" value="1242565"/>
+     <parameter name="suiteid" value="2107105"/>-->
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="P2Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_101576"/>
+                    <include name="SR_1063804"/>
+                    <include name="SR_1063806"/>
+                    <include name="SR_1063792"/>
+                    <include name="SR_1063763"/>
+                    <include name="SR_1063825"/>
+                    <include name="SR_1063790"/>
+                    <include name="SR_1063830"/>
+                    <include name="SR_1063829"/>
+                    <include name="SR_1063876"/>
+                    <include name="SR_1063878"/>
+                    <include name="SR_1341350"/>
+                    <include name="SR_1063774"/>
+                    <include name="SR_1063783"/>
+                    <include name="SR_1063775"/>
+                    <include name="SR_1063863"/>
+                    <include name="SR_1063864"/>
+                    <include name="SR_1063865"/>
+                    <include name="SR_1373028"/>
+                    <include name="SR_1341351"/>
+                    <include name="SR_1341352"/>
+                    <include name="SR_1063877"/>
+                    <include name="SR_1583984"/>
+                    <include name="SR_1622076"/>
+                    <include name="SR_1608233"/>
+                    <include name="SR_1576869"/>
+                    <include name="SR_1579845"/>
+                    <include name="SR_1579567"/>
+                    <include name="SR_1579820"/>
+                    <include name="SR_1580088"/>
+                    <include name="SR_1580084"/>
+                    <include name="SR_1580090"/>
+                    <include name="SR_1580091"/>
+                    <include name="SR_1580087"/>
+                    <include name="SR_1580085"/>
+                    <include name="SR_954334"/>
+                    <include name="SR_954394"/>
+                    <include name="SR_954395"/>
+                    <include name="SR_954396"/>
+                    <include name="SR_954245"/>
+                    <include name="SR_954259"/>
+                    <include name="SR_954267"/>
+                    <include name="SR_954274"/>
+                    <include name="SR_954292"/>
+                    <include name="SR_954325"/>
+                    <include name="SR_954397"/>
+                    <include name="SR_954398"/>
+                    <include name="SR_954399"/>
+                    <include name="SR_1021560"/>
+                    <include name="SR_954357"/>
+                    <include name="SR_954358"/>
+                    <include name="SR_954359"/>
+                    <include name="SR_954360"/>
+                    <include name="SR_954372"/>
+                    <include name="SR_954373"/>
+                    <include name="SR_954374"/>
+                    <include name="SR_954378"/>
+                    <include name="SR_954379"/>
+                    <include name="SR_1063840"/>
+                    <include name="SR_1063471"/>
+                    <include name="SR_1484871"/>
+                    <include name="SR_1941359"/>
+                    <include name="SR_1941380"/>
+                    <include name="SR_1941375"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <include name="Ins_791955"/>
+                    <include name="Ins_1063619"/>
+                    <include name="Ins_1063620"/>
+                    <include name="Ins_1063624"/>
+                    <include name="Ins_1063625"/>
+                    <include name="Ins_1063626"/>
+                    <include name="Ins_1063627"/>
+                    <include name="Ins_1468618"/>
+                    <include name="Ins_1446729"/>
+                    <include name="Ins_1554851"/>
+                    <include name="Ins_1554856"/>
+                    <include name="Ins_1554913"/>
+                    <include name="Ins_1545833"/>
+                    <include name="Ins_1545843"/>
+                    <include name="Ins_1545844"/>
+                    <include name="Ins_1446730"/>
+                    <include name="Ins_1484878"/>
+                    <include name="Ins_1589016"/>
+                    <include name="Ins_1063665"/>
+                    <include name="Ins_1063670"/>
+                    <include name="Ins_1063631"/>
+                    <include name="Ins_1063652"/>
+                    <include name="Ins_1063753"/>
+                    <include name="Ins_1673068"/>
+                    <include name="Ins_806122"/>
+                    <include name="Ins_1648985"/>
+                    <include name="Ins_1650960"/>
+                    <include name="Ins_1650961"/>
+                    <include name="Ins_1665599"/>
+                    <include name="Ins_1640248"/>
+                    <include name="Ins_1640300"/>
+                    <include name="Ins_1640270"/>
+                    <include name="Ins_1640299"/>
+                    <include name="Ins_1640301"/>
+                    <include name="Ins_1629221"/>
+                    <include name="Ins_1629222"/>
+                    <include name="Ins_1629223"/>
+                    <include name="Ins_1629219"/>
+                    <include name="Ins_1629220"/>
+                    <include name="Ins_1629042"/>
+                    <include name="Ins_1063754"/>
+                    <include name="Ins_1063755"/>
+                    <include name="Ins_1063756"/>
+                    <include name="Ins_812552"/>
+                    <include name="Ins_923994"/>
+                    <include name="Ins_1624151"/>
+                    <include name="Ins_1624254"/>
+                    <include name="Ins_1624255"/>
+                    <include name="Ins_1624256"/>
+                    <include name="Ins_1624260"/>
+                    <include name="Ins_1624261"/>
+                    <include name="Ins_1624262"/>
+                    <include name="Ins_1624263"/>
+                    <include name="Ins_923990"/>
+                    <include name="Ins_923991"/>
+                    <include name="Ins_923992"/>
+                    <include name="Ins_923993"/>
+                    <include name="Ins_1577860"/>
+                    <include name="Ins_1681620"/>
+                    <include name="Ins_1679434"/>
+                    <include name="Ins_1679430"/>
+                    <include name="Ins_1679431"/>
+                    <include name="Ins_1679432"/>
+                    <include name="Ins_1679435"/>
+                    <include name="Ins_1679436"/>
+                    <include name="Ins_1683546"/>
+                    <include name="Ins_1681625"/>
+                    <include name="Ins_1681622"/>
+                    <include name="Ins_1681621"/>
+                    <include name="Ins_1681623"/>
+                    <include name="Ins_1681618"/>
+                    <include name="Ins_1063814"/>
+                    <include name="Ins_1063809"/>
+                    <include name="Ins_1063815"/>
+                    <include name="Ins_1063802"/>
+                    <include name="Ins_1577935"/>
+                    <include name="Ins_1577936"/>
+                    <include name="Ins_1577937"/>
+                    <include name="Ins_1621463"/>
+                    <include name="Ins_1607962"/>
+                    <include name="Ins_1608228"/>
+                    <include name="Ins_1608229"/>
+                    <include name="Ins_1622081"/>
+                    <include name="Ins_1622082"/>
+                    <include name="Ins_1622083"/>
+                    <include name="Ins_1622084"/>
+                    <include name="Ins_1622085"/>
+                    <include name="Ins_1622086"/>
+                    <include name="Ins_907748"/>
+                    <include name="Ins_914445"/>
+                    <include name="Ins_914448"/>
+                    <include name="Ins_915615"/>
+                    <include name="Ins_1063156"/>
+                    <include name="Ins_1063226"/>
+                    <include name="Ins_1762515"/>
+                    <include name="Ins_1063116"/>
+                    <include name="Ins_1063147"/>
+                    <include name="Ins_1063140"/>
+                    <include name="Ins_1063141"/>
+                    <include name="Ins_1063813"/>
+                    <include name="Ins_1063148"/>
+                    <include name="Ins_1063153"/>
+                    <include name="Ins_1679428"/>
+                    <include name="Ins_1683544"/>
+                    <include name="Ins_1683542"/>
+                    <include name="Ins_1683543"/>
+                    <include name="Ins_1679429"/>
+                    <include name="Ins_1679433"/>
+                    <include name="Ins_1681619"/>
+                    <include name="Ins_1681624"/>
+                    <include name="Ins_1683541"/>
+                    <include name="Ins_1681638"/>
+                    <include name="Ins_1681666"/>
+                    <include name="Ins_1681667"/>
+                    <include name="Ins_1681670"/>
+                    <include name="Ins_1063465"/>
+                    <include name="Ins_1063467"/>
+                    <include name="Ins_1679437"/>
+                    <include name="Ins_1683545"/>
+                    <include name="Ins_1665470"/>
+                    <include name="Ins_1590177"/>
+                    <include name="Ins_1604074"/>
+                    <include name="Ins_1604073"/>
+                    <include name="Ins_1604072"/>
+                    <include name="Ins_1606879"/>
+                    <include name="Ins_1733142"/>
+                    <include name="Ins_1733143"/>
+                    <include name="Ins_1063403"/>
+                    <include name="Ins_1063404"/>
+                    <include name="Ins_1063405"/>
+                    <include name="Ins_1683557"/>
+                    <include name="Ins_1683559"/>
+                    <include name="Ins_1684532"/>
+                    <include name="Ins_923995"/>
+                    <include name="Ins_923997"/>
+                    <include name="Ins_923996"/>
+                    <include name="Ins_923998"/>
+                    <include name="Ins_1679424"/>
+                    <include name="Ins_1679426"/>
+                    <include name="Ins_1683552"/>
+                    <include name="Ins_1683553"/>
+                    <include name="Ins_1063658"/>
+                    <include name="Ins_1063659"/>
+                    <include name="Ins_1606883"/>
+                    <include name="Ins_1624257"/>
+                    <include name="Ins_1624258"/>
+                    <include name="Ins_1624259"/>
+                    <include name="Ins_1624264"/>
+                    <include name="Ins_1624265"/>
+                    <include name="Ins_1624266"/>
+                    <include name="Ins_1836310"/>
+                    <include name="Ins_1836312"/>
+                    <include name="Ins_1836314"/>
+                    <include name="Ins_2155656"/>
+                    <include name="Ins_2155658"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.TurnBoardTests">
+                <methods>
+                    <include name="TB_1341369"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ConsumptionLogTests">
+                <methods>
+                    <include name="CL_976278"/>
+                    <include name="CL_976319"/>
+                    <include name="CL_1033298"/>
+                    <include name="CL_1033299"/>
+                    <include name="CL_1033300"/>
+                    <include name="CL_1341367"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1751507"/>
+                    <include name="DD_1777182"/>
+                    <include name="DD_1751508"/>
+                    <include name="DD_1751457"/>
+                    <include name="DD_1725684"/>
+                    <include name="DD_1725685"/>
+                    <include name="DD_1751478"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_1063323"/>
+                    <include name="Asset_1063409"/>
+                    <include name="Asset_1063412"/>
+                    <include name="Asset_1063421"/>
+                    <include name="Asset_1063426"/>
+                    <include name="Asset_1063440"/>
+                    <include name="Asset_1063413"/>
+                    <include name="Asset_1063391"/>
+                    <include name="Asset_1762516"/>
+                    <include name="Asset_1063325"/>
+                    <include name="Asset_1862622"/>
+                    <include name="Asset_1862621"/>
+                    <include name="Asset_1862620"/>
+                    <include name="Asset_1863301"/>
+                    <include name="Asset_1862623"/>
+                    <include name="Asset_1863309"/>
+                    <include name="Asset_1863298"/>
+                    <include name="Asset_1863304"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_1733144"/>
+                    <include name="MRB_1733145"/>
+                    <include name="MRB_1733146"/>
+                    <include name="MRB_877530"/>
+                    <include name="MRB_1063493"/>
+                    <include name="MRB_1063482"/>
+                    <include name="MRB_1063526"/>
+                    <include name="MRB_1643720"/>
+                    <include name="MRB_1063592"/>
+                    <include name="MRB_ 1832305"/>
+                    <include name="MRB_1832306"/>
+                    <include name="MRB_1832307"/>
+                    <include name="MRB_1832310"/>
+                    <include name="MRB_1063502"/>
+                    <include name="MRB_1063590"/>
+                    <include name="MRB_1517557"/>
+                    <include name="MRB_1517558"/>
+                    <include name="MRB_1517534"/>
+                    <include name="MRB_1517535"/>
+                    <include name="MRB_1517532"/>
+                    <include name="MRB_1517533"/>
+                    <include name="MRB_1063591"/>
+                    <include name="MRB_1341368"/>
+                    <include name="MRB_1604075"/>
+                    <include name="MRB_1604076"/>
+                    <include name="MRB_1604077"/>
+                    <include name="MRB_1606877"/>
+                    <include name="MRB_1063522"/>
+                    <include name="MRB_1063523"/>
+                    <include name="MRB_1642662"/>
+                    <include name="MRB_1063447"/>
+                    <include name="MRB_1063443"/>
+                    <include name="MRB_1063585"/>
+                    <include name="MRB_1063598"/>
+                    <include name="MRB_1063582"/>
+                    <include name="MRB_1063544"/>
+                    <include name="MRB_1063504"/>
+                    <include name="MRB_1063505"/>
+                    <include name="MRB_1063507"/>
+                    <include name="MRB_1063499"/>
+                    <include name="MRB_1063500"/>
+                    <include name="MRB_1063510"/>
+                    <include name="MRB_1063556"/>
+                    <include name="MRB_1063559"/>
+                    <include name="MRB_1373115"/>
+                    <include name="MRB_1373118"/>
+                    <include name="MRB_1341389"/>
+                    <include name="MRB_1341391"/>
+                    <include name="MRB_1608234"/>
+                    <include name="MRB_1608235"/>
+                    <include name="MRB_1608236"/>
+                    <include name="MRB_1636180"/>
+                    <include name="MRB_1589050"/>
+                    <include name="MRB_1063542"/>
+                    <include name="MRB_1063521"/>
+                    <include name="MRB_1063593"/>
+                    <include name="MRB_1063594"/>
+                    <include name="MRB_1063519"/>
+                    <include name="MRB_1790474"/>
+                    <include name="MRB_1747995"/>
+                    <include name="MRB_1063600"/>
+                    <include name="MRB_1063565"/>
+                    <include name="MRB_1063545"/>
+                    <include name="MRB_1861685"/>
+                    <include name="MRB_1861686"/>
+                    <include name="MRB_1861687"/>
+                    <include name="MRB_1034587"/>
+                    <include name="MRB_1034602"/>
+                    <include name="MRB_1034660"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.CalendarTests">
+                <methods>
+                    <include name="CAL_974914"/>
+                    <include name="CAL_1034569"/>
+                    <include name="CAL_1034577"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ChargeApprovalsTests">
+                <methods>
+                    <include name="CA_1034732"/>
+                    <include name="CA_1034544"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InventoryTests">
+
+                <methods>
+                    <include name="Inv_1351989"/>
+
+
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="1">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.CalendarTests">
+                <methods>
+                    <include name="CAL_1364271"/>
+                    <include name="CAL_1364270"/>
+                    <include name="CAL_1364269"/>
+                    <include name="CAL_1063797"/>
+                    <include name="CAL_1063800"/>
+                    <include name="Cal_1052374"/>
+                    <include name="Cal_1052371"/>
+                    <include name="Cal_1052372"/>
+                    <include name="Cal_1052373"/>
+                    <include name="CAL_1477220"/>
+                    <include name="CAL_1341365"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

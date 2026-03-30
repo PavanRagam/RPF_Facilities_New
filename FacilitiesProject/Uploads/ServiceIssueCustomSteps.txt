@@ -1,0 +1,7 @@
+Troubleshooting Steps
+
+1. Check that your TV and cable box are both plugged in and turned on.
+ Ensure your TV is set to the correct input/source (such as HDMI or AV) for the cable box.
+ Look for any loose or disconnected cables between the cable box and TV, and gently push them in if needed.
+ Check if the cable box displays any error messages or lights that indicate a problem.
+ Try turning off the cable box and TV, waiting 30 seconds, then turning them back on.

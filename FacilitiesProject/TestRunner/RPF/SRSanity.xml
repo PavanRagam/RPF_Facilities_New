@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="4">
+
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1021564"/>
+                    <include name="SR_1021552"/>
+                    <include name="SR_1063860"/>
+                    <include name="SR_1021553"/>
+                    <include name="SR_1021562"/>
+                    <include name="SR_2310639"/>
+                    <include name="SR_1021550"/>
+                    <include name="SR_1063863"/>
+                    <include name="SR_1063843"/>
+                </methods>
+            </class>
+
+
+        </classes>
+    </test>
+</suite>

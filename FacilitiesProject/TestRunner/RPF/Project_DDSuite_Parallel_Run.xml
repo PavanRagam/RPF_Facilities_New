@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="6">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1712761"/>
+                    <include name="DD_1714963"/>
+                    <include name="DD_1725512"/>
+                    <include name="DD_1725513"/>
+                    <include name="DD_1725897"/>
+                    <include name="DD_1741789"/>
+                    <include name="DD_1741810"/>
+                    <include name="DD_1751455"/>
+                    <include name="DD_1751467"/>
+                    <include name="DD_1751468"/>
+                    <include name="DD_1751470"/>
+                    <include name="DD_1751471"/>
+                    <include name="DD_1751476"/>
+                    <include name="DD_1751454"/>
+                    <include name="DD_1751456"/>
+                    <include name="DD_1725892"/>
+                    <include name="DD_1725893"/>
+                    <include name="DD_1725894"/>
+                    <include name="DD_1725924"/>
+                    <include name="DD_1725925"/>
+                    <include name="DD_1709532"/>
+                    <include name="DD_1709536"/>
+                    <include name="DD_1741853"/>
+                    <include name="DD_1744252"/>
+                    <include name="DD_1672525"/>
+                    <include name="DD_1711951"/>
+                    <include name="DD_1711952"/>
+                    <include name="DD_1725512"/>
+                    <include name="DD_1725513"/>
+                    <include name="DD_1725894"/>
+                    <include name="DD_1741790"/>
+                    <include name="DD_1714956"/>
+                    <include name="DD_1714987"/>
+                    <include name="DD_1741790"/>
+                    <include name="DD_1725923"/>
+                    <include name="DD_1751507"/>
+                    <include name="DD_1777182"/>
+                    <include name="DD_1751508"/>
+                    <include name="DD_1751457"/>
+                    <include name="DD_1725684"/>
+                    <include name="DD_1725685"/>
+                    <include name="DD_1751478"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

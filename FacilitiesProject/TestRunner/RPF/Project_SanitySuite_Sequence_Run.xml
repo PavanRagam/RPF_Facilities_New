@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+	   parallel="methods" thread-count="2">
+	<listeners>
+		<listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+		<listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+		<listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+		<listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+	</listeners>
+
+
+	<parameter name="planid" value="1242565"/>
+	<parameter name="suiteid" value="2504343"/>
+
+	<test verbose="1" name="SanitySuite_Chrome"> <!-- preserve-order="false" -->
+		<parameter name="browsername" value="chrome" />
+		<parameter name="browserversion" value="83" />
+		 <parameter name="platform" value="windows" />
+
+		<classes>
+
+			<class name="com.rp.facilities.scripts.InventoryTests">
+				<methods>
+				<!--	<include name="TB_972842"/>-->
+
+				<!--	<include name="SR_1063836"/>-->
+
+
+
+					<include name="Inv_1063120"/>
+					<!--<include name="Inv_1063125"/>
+					<include name="Inv_1063130"/>
+					<include name="Inv_1063138"/>
+					<include name="Inv_1063136"/>
+					<include name="Inv_1063139"/>
+					<include name="Inv_1063129"/>
+					<include name="Inv_1063126"/>-->
+
+
+				</methods>
+			</class>
+			<!--<class name="com.rp.facilities.scripts.AssetsTests">
+				<methods>
+					<include name="Asset_1863301"/>
+					<include name="Asset_2159640"/>
+					<include name="Asset_1863304"/>
+					<include name="Asset_1863309"/>
+					<include name="Asset_1863546"/>
+					<include name="Asset_1063338"/>
+					<include name="Asset_2247659"/>
+					<include name="Asset_1063424"/>
+					<include name="Asset_1063428"/>
+					<include name="Asset_1063430"/>
+					<include name="Asset_1063432"/>
+					<include name="Asset_1063449"/>
+					<include name="Asset_1063453"/>
+					<include name="Asset_1063366"/>
+
+
+
+				</methods>
+			</class>
+			<class name="com.rp.facilities.scripts.ServiceRequestsTests">
+				<methods>
+					<include name="SR_2310653"/>
+					<include name="SR_1063769"/>
+					<include name="SR_1063770"/>
+					<include name="SR_1063773"/>
+					<include name="SR_1063821"/>
+					<include name="SR_1063822"/>
+					<include name="SR_1063823"/>
+					<include name="SR_1063824"/>
+					<include name="SR_1063828"/>
+					<include name="SR_1063836"/>
+					<include name="SR_1341349"/>
+					<include name="SR_954254"/>
+				</methods>
+			</class>
+			<class name="com.rp.facilities.scripts.ConsumptionLogTests">
+			<methods>
+			<include name="CL_976235"/>
+
+			</methods>
+			</class>
+
+			<class name="com.rp.facilities.scripts.CalendarTests">
+				<methods>
+
+					<include name="CAL_1063800"/>
+					<include name="Cal_1052374"/>
+					<include name="Cal_1052371"/>
+					<include name="Cal_1052372"/>
+					<include name="Cal_1052373"/>
+				</methods>
+			</class>
+-->
+
+
+
+
+		</classes>
+	</test>
+
+
+  <!--  <test verbose="1" name="SanitySuite_FF"> preserve-order="false"
+
+		
+		<parameter name="browsername" value="Firefox" />
+		<parameter name="browserversion" value="43.0.1" />
+		<parameter name="platform" value="windows" />
+
+		<classes>
+  		<class name="com.rp.ao.scripts.LoginTests">
+				<methods>
+					<include name="validateTest" />
+				</methods>
+			</class> 
+		</classes>
+	</test>
+   -->
+
+</suite>

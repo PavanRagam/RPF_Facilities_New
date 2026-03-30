@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="3">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+    <!--  <parameter name="planid" value="1242565"/>
+      <parameter name="suiteid" value="2089543"/>-->
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1063769"/>
+                    <include name="SR_1063778"/>
+                    <include name="SR_1063820"/>
+                    <include name="SR_1063821"/>
+                    <include name="SR_1063822"/>
+                    <include name="SR_1063823"/>
+                    <include name="SR_1063837"/>
+                    <include name="SR_1063833"/>
+                    <include name="SR_1063843"/>
+                    <include name="SR_1063845"/>
+                    <include name="SR_1063847"/>
+                    <include name="SR_1063855"/>
+                    <include name="SR_1063824"/>
+                    <include name="SR_1063835"/>
+                    <include name="SR_1063836"/>
+                    <include name="SR_1063770"/>
+                    <include name="SR_1063773"/>
+                    <include name="SR_954355"/>
+                    <include name="SR_1063826"/>
+                    <include name="SR_954254"/>
+                    <include name="SR_954353"/>
+                    <include name="SR_954375"/>
+                    <include name="SR_954401"/>
+                    <include name="SR_1063828"/>
+                    <include name="SR_1341349"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InspectionsTests">
+                <methods>
+                    <include name="Ins_1063603"/>
+                    <include name="Ins_1063604"/>
+                    <include name="Ins_1063605"/>
+                    <include name="Ins_1063610"/>
+                    <include name="Ins_1063613"/>
+                    <include name="Ins_1063616"/>
+                    <include name="Ins_1063618"/>
+                    <include name="Ins_1063621"/>
+                    <include name="Ins_1063622"/>
+                    <include name="Ins_1063636"/>
+                    <include name="Ins_1063623"/>
+                    <include name="Ins_1063651"/>
+                    <include name="Ins_1063653"/>
+                    <include name="Ins_1063655"/>
+                    <include name="Ins_1063683"/>
+                    <include name="Ins_1063629"/>
+                    <include name="Ins_1063687"/>
+                    <include name="Ins_1063688"/>
+                    <include name="Ins_1063686"/>
+                    <include name="Ins_1341361"/>
+                    <include name="Ins_1063668"/>
+                    <include name="Ins_1063710"/>
+                    <include name="Ins_1341367"/>
+                    <include name="Ins_1063640"/>
+                    <include name="Ins_1063718"/>
+                    <include name="Ins_1063733"/>
+                    <include name="Ins_1063722"/>
+                    <include name="Ins_1063737"/>
+                    <include name="Ins_1063569"/>
+                    <include name="Ins_1063466"/>
+                    <include name="Ins_1063459"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.InventoryTests">
+                <methods>
+                    <include name="Inv_1063121"/>
+                    <include name="Inv_1063122"/>
+                    <include name="Inv_1063125"/>
+                    <include name="Inv_1063126"/>
+                    <include name="Inv_1063129"/>
+                    <include name="Inv_1063138"/>
+                    <include name="Inv_1063139"/>
+                    <include name="Inv_1063130"/>
+                    <include name="Inv_1063135"/>
+                    <include name="Inv_1063136"/>
+                    <include name="Inv_1063137"/>
+                    <include name="Inv_1063120"/>
+                    <include name="Inv_1351989"/>
+                    <include name="Inv_1063056"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ChargeApprovalsTests">
+                <methods>
+                    <include name="CA_907741"/>
+                    <include name="CA_907742"/>
+                    <include name="CA_909496"/>
+                    <include name="CA_909501"/>
+                    <include name="CA_909506"/>
+                    <include name="CA_909509"/>
+                    <include name="CA_907750"/>
+                    <include name="CA_907751"/>
+                    <include name="CA_917051"/>
+                    <include name="CA_916853"/>
+                    <include name="CA_916715"/>
+                    <include name="CA_916717"/>
+                    <include name="CA_916854"/>
+                    <include name="CA_917052"/>
+                    <include name="CA_916620"/>
+                    <include name="CA_916621"/>
+                    <include name="CA_907545"/>
+                    <include name="CA_907744"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_1063366"/>
+                    <include name="Asset_1063424"/>
+                    <include name="Asset_1063428"/>
+                    <include name="Asset_1063430"/>
+                    <include name="Asset_1063432"/>
+                    <include name="Asset_1063449"/>
+                    <include name="Asset_1063453"/>
+                    <include name="Asset_1063338"/>
+                    <include name="Asset_1763257"/>
+                </methods>
+            </class>
+
+
+            <class name="com.rp.facilities.scripts.MakeReadyBoardTests">
+                <methods>
+                    <include name="MRB_1063483"/>
+                    <include name="MRB_1063485"/>
+                    <include name="MRB_1063487"/>
+                    <include name="MRB_1063488"/>
+                    <include name="MRB_1063489"/>
+                    <include name="MRB_1063494"/>
+                    <include name="MRB_1063492"/>
+                    <include name="MRB_1063520"/>
+                    <include name="MRB_1373116"/>
+                    <include name="MRB_1373117"/>
+                    <include name="MRB_1063495"/>
+                    <include name="MRB_1063551"/>
+                    <include name="MRB_1063543"/>
+                    <include name="MRB_ 1063549"/>
+                    <include name="MRB_1063550"/>
+                    <include name="MRB_1063490"/>
+                    <include name="MRB_1063515"/>
+                    <include name="MRB_1063586"/>
+                    <include name="MRB_1063596"/>
+                    <include name="MRB_1063599"/>
+                </methods>
+            </class>
+
+            <class name="com.rp.facilities.scripts.TurnBoardTests">
+                <methods>
+                    <include name="TB_972840"/>
+                    <include name="TB_972841"/>
+                    <include name="TB_972842"/>
+                    <include name="TB_972905"/>
+                    <include name="TB_1033706"/>
+                    <include name="TB_1530059"/>
+                    <include name="TB_1530108"/>
+                    <include name="TB_1530104"/>
+                    <include name="TB_1530107"/>
+                    <include name="TB_1535165"/>
+                    <include name="TB_1535150"/>
+                    <include name="TB_973933"/>
+                    <include name="TB_973934"/>
+                    <include name="TB_973935"/>
+                    <include name="TB_1704574"/>
+                    <include name="TB_1704575"/>
+                    <include name="TB_1704572"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.ConsumptionLogTests">
+                <methods>
+                    <include name="CL_976371"/>
+                    <include name="CL_976367"/>
+                    <include name="CL_977240"/>
+                    <include name="CL_976369"/>
+                    <include name="CL_976267"/>
+                    <include name="CL_976170"/>
+                    <include name="CL_976171"/>
+                    <include name="CL_976266"/>
+                    <include name="CL_976235"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DashBoardTests">
+                <methods>
+                    <include name="DB_1341364"/>
+                    <include name="DB_994278"/>
+                    <include name="DB_994293"/>
+                    <include name="DB_994288"/>
+                    <include name="DB_994289"/>
+                    <include name="DB_994294"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.CalendarTests">
+                <methods>
+                    <include name="CAL_1063797"/>
+                    <include name="CAL_1063800"/>
+                    <include name="Cal_1052374"/>
+                    <include name="Cal_1052371"/>
+                    <include name="Cal_1052372"/>
+                    <include name="Cal_1052373"/>
+                </methods>
+            </class>
+            <class name="com.rp.facilities.scripts.DueDiligenceTests">
+                <methods>
+                    <include name="DD_1712761"/>
+                    <include name="DD_1714963"/>
+                    <include name="DD_1725512"/>
+                    <include name="DD_1725513"/>
+                    <include name="DD_1725897"/>
+                    <include name="DD_1741789"/>
+                    <include name="DD_1741810"/>
+                    <include name="DD_1751455"/>
+                    <include name="DD_1751467"/>
+                    <include name="DD_1751468"/>
+                    <include name="DD_1751470"/>
+                    <include name="DD_1751471"/>
+                    <include name="DD_1751476"/>
+                    <include name="DD_1751454"/>
+                    <include name="DD_1751456"/>
+                    <include name="DD_1725892"/>
+                    <include name="DD_1725893"/>
+                    <include name="DD_1725894"/>
+                    <include name="DD_1725924"/>
+                    <include name="DD_1725925"/>
+                    <include name="DD_1709532"/>
+                    <include name="DD_1709536"/>
+                    <include name="DD_1741853"/>
+                    <include name="DD_1744252"/>
+                    <include name="DD_1751478"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

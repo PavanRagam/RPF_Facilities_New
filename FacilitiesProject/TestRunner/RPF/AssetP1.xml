@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="2">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <!---976370->977180,976321->976371,977235->976240-->
+
+    <test verbose="1" name="SanitySuite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+
+        <classes>
+            <class name="com.rp.facilities.scripts.AssetsTests">
+                <methods>
+                    <include name="Asset_1063366"/>
+                    <include name="Asset_1063424"/>
+                    <include name="Asset_1063428"/>
+                    <include name="Asset_1063430"/>
+                    <include name="Asset_1063432"/>
+                    <include name="Asset_1063449"/>
+                    <include name="Asset_1063453"/>
+                    <include name="Asset_1063338"/>
+                    <include name="Asset_1763257"/>
+                    <include name="Asset_1863301"/>
+                    <include name="Asset_1863304"/>
+                    <include name="Asset_1863309"/>
+                    <include name="Asset_1863546"/>
+                    <include name="Asset_2247659"/>
+                    <include name="Asset_2159638"/>
+                    <include name="Asset_2159640"/>
+                    <include name="Asset_2191910"/>
+                    <include name="Asset_2191912"/>
+                    <include name="Asset_2377281"/>
+                    <include name="Asset_2173036"/>
+                    <include name="Asset_2177728"/>
+                    <include name="Asset_2177674"/>
+                    <include name="Asset_2189875"/>
+                    <include name="Asset_1063341"/>
+                    <include name="Asset_2699850"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

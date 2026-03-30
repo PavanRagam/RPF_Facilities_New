@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+       parallel="methods" thread-count="2">
+
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+    <test verbose="1" name="SanitySuite_Chrome">
+
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1892511"/>
+                    <include name="SR_1942806"/>
+                    <include name="SR_101576"/>
+                    <include name="SR_1063804"/>
+                    <include name="SR_1063806"/>
+                    <include name="SR_1063792"/>
+                    <include name="SR_1063763"/>
+                    <include name="SR_1063825"/>
+                    <include name="SR_1063790"/>
+                    <include name="SR_1063830"/>
+                    <include name="SR_1063829"/>
+                    <include name="SR_1063876"/>
+                    <include name="SR_1063878"/>
+                    <include name="SR_1341350"/>
+                    <include name="SR_1063774"/>
+                    <include name="SR_1063783"/>
+                    <include name="SR_1063775"/>
+                    <include name="SR_1063863"/>
+                    <include name="SR_1063864"/>
+                    <include name="SR_1063865"/>
+                    <include name="SR_1373028"/>
+                    <include name="SR_1341351"/>
+                    <include name="SR_1341352"/>
+                    <include name="SR_1063877"/>
+                    <include name="SR_1583984"/>
+                    <include name="SR_1622076"/>
+                    <include name="SR_1608233"/>
+                    <include name="SR_1576869"/>
+                    <include name="SR_1579845"/>
+                    <include name="SR_1579567"/>
+                    <include name="SR_1579820"/>
+                    <include name="SR_1580088"/>
+                    <include name="SR_1580084"/>
+                    <include name="SR_1580090"/>
+                    <include name="SR_1580091"/>
+                    <include name="SR_1580087"/>
+                    <include name="SR_1580085"/>
+                    <include name="SR_954334"/>
+                    <include name="SR_954394"/>
+                    <include name="SR_954395"/>
+                    <include name="SR_954396"/>
+                    <include name="SR_954245"/>
+                    <include name="SR_954259"/>
+                    <include name="SR_954267"/>
+                    <include name="SR_954274"/>
+                    <include name="SR_954292"/>
+                    <include name="SR_954325"/>
+                    <include name="SR_954397"/>
+                    <include name="SR_954398"/>
+                    <include name="SR_954399"/>
+                    <include name="SR_1021560"/>
+                    <include name="SR_954357"/>
+                    <include name="SR_954358"/>
+                    <include name="SR_954359"/>
+                    <include name="SR_954360"/>
+                    <include name="SR_954372"/>
+                    <include name="SR_954373"/>
+                    <include name="SR_954374"/>
+                    <include name="SR_954378"/>
+                    <include name="SR_954379"/>
+                    <include name="SR_1063840"/>
+                    <include name="SR_1063471"/>
+                    <include name="SR_1484871"/>
+                    <include name="SR_1941359"/>
+                    <include name="SR_1941380"/>
+                    <include name="SR_1941375"/>
+                    <include name="SR_1304628"/>
+                    <include name="SR_1304639"/>
+                    <include name="SR_974912"/>
+                    <include name="SR_1341314"/>
+                    <include name="SR_1341315"/>
+                    <include name="SR_1341317"/>
+                    <include name="SR_1273367"/>
+                    <include name="SR_1896129"/>
+                    <include name="SR_1896313"/>
+                    <include name="SR_1502474"/>
+                    <include name="SR_1502478"/>
+                    <include name="SR_1341366"/>
+                    <include name="SR_1604037"/>
+                    <include name="SR_1604040"/>
+                    <include name="SR_1604036"/>
+                    <include name="SR_1943166"/>
+                    <include name="SR_2247692"/>
+                    <include name="SR_1063228"/>
+                    <include name="SR_1063857"/>
+                    <include name="SR_1063858"/>
+                    <include name="SR_1063859"/>
+                    <include name="SR_1063861"/>
+                    <include name="SR_1063862"/>
+                    <include name="SR_1892527"/>
+                    <include name="SR_1894473"/>
+                    <include name="SR_1892587"/>
+                    <include name="SR_1892588"/>
+                    <include name="SR_1892592"/>
+                    <include name="SR_1892593"/>
+                    <include name="SR_1892585"/>
+                    <include name="SR_1892584"/>
+                    <include name="SR_1892594"/>
+                    <include name="SR_1892589"/>
+                    <include name="SR_1748855"/>
+               </methods>
+           </class>
+     </classes>
+     </test>
+ </suite>

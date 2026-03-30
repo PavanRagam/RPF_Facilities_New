@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="Automation" verbose="2"
+    parallel="methods" thread-count="5">
+    <listeners>
+        <listener class-name="com.rp.reports.listeners.ATUReportsListenerExt"></listener>
+        <listener class-name="com.rp.reports.listeners.ConfigurationListener"></listener>
+        <listener class-name="com.rp.reports.listeners.MethodListener"></listener>
+        <listener class-name="com.rp.reports.listeners.ScreenShotListener"></listener>
+    </listeners>
+
+    <parameter name="planid" value="${planid}"/>
+    <parameter name="suiteid" value="${suiteid}"/>
+
+
+    <test verbose="1" name="P1Suite_Chrome">
+        <!-- preserve-order="false" -->
+        <parameter name="browsername" value="chrome"/>
+        <parameter name="browserversion" value="80"/>
+        <parameter name="platform" value="windows"/>
+        <classes>
+            <class name="com.rp.facilities.scripts.ServiceRequestsTests">
+                <methods>
+                    <include name="SR_1021550"/>
+                    <include name="SR_1021552"/>
+                    <include name="SR_1021553"/>
+                    <include name="SR_1021561"/>
+                    <include name="SR_1021564"/>
+                    <include name="SR_1021562"/>
+                    <include name="SR_1021563"/>
+                    <include name="SR_1063856"/>
+                    <include name="SR_1063860"/>
+                    <include name="SR_1063769"/>
+                    <include name="SR_1063778"/>
+                    <include name="SR_1063820"/>
+                    <include name="SR_1063821"/>
+                    <include name="SR_1063822"/>
+                    <include name="SR_1063823"/>
+                    <include name="SR_1063837"/>
+                    <include name="SR_1063833"/>
+                    <include name="SR_1063843"/>
+                    <include name="SR_1063845"/>
+                    <include name="SR_1063847"/>
+                    <include name="SR_1063855"/>
+                    <include name="SR_1063824"/>
+                    <include name="SR_1063835"/>
+                    <include name="SR_1063836"/>
+                    <include name="SR_1063770"/>
+                    <include name="SR_1063773"/>
+                    <include name="SR_954355"/>
+                    <include name="SR_1063826"/>
+                    <include name="SR_954254"/>
+                    <include name="SR_954353"/>
+                    <include name="SR_954375"/>
+                    <include name="SR_954401"/>
+                    <include name="SR_1063828"/>
+                    <include name="SR_1341349"/>
+                    <include name="SR_101576"/>
+                    <include name="SR_1063804"/>
+                    <include name="SR_1063806"/>
+                    <include name="SR_1063792"/>
+                    <include name="SR_1063763"/>
+                    <include name="SR_1063825"/>
+                    <include name="SR_1063790"/>
+                    <include name="SR_1063830"/>
+                    <include name="SR_1063829"/>
+                    <include name="SR_1063876"/>
+                    <include name="SR_1063878"/>
+                    <include name="SR_1341350"/>
+                    <include name="SR_1063774"/>
+                    <include name="SR_1063783"/>
+                    <include name="SR_1063775"/>
+                    <include name="SR_1063863"/>
+                    <include name="SR_1063864"/>
+                    <include name="SR_1063865"/>
+                    <include name="SR_1373028"/>
+                    <include name="SR_1341351"/>
+                    <include name="SR_1341352"/>
+                    <include name="SR_1063877"/>
+                    <include name="SR_1583984"/>
+                    <include name="SR_1622076"/>
+                    <include name="SR_1608233"/>
+                    <include name="SR_1576869"/>
+                    <include name="SR_1579845"/>
+                    <include name="SR_1579567"/>
+                    <include name="SR_1579820"/>
+                    <include name="SR_1580088"/>
+                    <include name="SR_1580084"/>
+                    <include name="SR_1580090"/>
+                    <include name="SR_1580091"/>
+                    <include name="SR_1580087"/>
+                    <include name="SR_1580085"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
